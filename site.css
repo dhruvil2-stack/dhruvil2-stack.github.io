@@ -396,3 +396,5 @@ img.zoomable { cursor: zoom-in; }
   .proj .top { grid-template-columns: 1fr; gap: var(--s-5); }
   .story { grid-template-columns: 1fr; }
 }
+
+.hero .note { margin-top: var(--s-4); color: var(--ink-2); font-size: var(--fs-small); }
