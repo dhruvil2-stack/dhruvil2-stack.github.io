@@ -85,6 +85,15 @@
 <p>Built a 2-FSK modem simulation in MATLAB to estimate bit errors under noise.</p>
 <p>Now on the Tx chain, simulating the Tx and Rx circuits in LTspice around the OPA365 op-amp as the team moves into hardware prototypes. I also suggested reviewing the team’s older modem PCB design and carrying over any changes that would make a real difference.</p>
 <p>That older design drives the transducer with a class D amplifier. We found too much noise on the digital side, so the team is looking at adding a 6th-order Sallen–Key high-pass filter. I’ve built the upgraded receive filtering in LTspice, but we don’t have the hardware for it yet.</p>
+<h2 id="monitor">Letting the STM32 see the transmit signal</h2>
+<p>I went through the old modem design and rebuilt its transmit monitor in LTspice, using TI’s OPA365 op-amp model. Its job is to let the STM32’s ADC read the signal we’re sending to the transducer. That signal is tens of volts and swings above and below zero, while the ADC only reads 0 to 3&nbsp;V.</p>
+<ul>
+  <li>A resistor divider shrinks the signal. With the original values it’s cut to about 1/201, so 27&nbsp;V peak becomes about 134&nbsp;mV. The divider is around 200&nbsp;kΩ, far larger than the transducer’s roughly 400&nbsp;Ω, so it barely loads the transmit line.</li>
+  <li>A capacitor blocks the DC, and a 1&nbsp;MΩ resistor re-centres the signal at 1.5&nbsp;V, the middle of the ADC’s range.</li>
+  <li>The OPA365 is wired as a voltage follower (gain of 1). It doesn’t amplify anything; it gives the ADC a low-impedance source instead of the high-impedance divider.</li>
+  <li>A 100&nbsp;Ω and 1&nbsp;nF RC low-pass sits between the op-amp and the ADC pin. The capacitor supplies the charge the ADC grabs each time it samples, and the filter cuts noise above about 1.6&nbsp;MHz, well above our 55&nbsp;kHz carrier.</li>
+</ul>
+<p>With the original 1/201 divider, the signal only uses about 9% of the ADC’s range, because it was sized for the old drive stage, which put much higher voltages on the transducer. A smaller divider of about 1/40 would let a 55&nbsp;V peak signal use most of the range.</p>
 </article>
 </main>
 <footer class="art-foot">
