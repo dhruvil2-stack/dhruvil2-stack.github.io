@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambarino@400&f[]=general-sans@400,500&display=swap">
-<link rel="stylesheet" href="../site.css?v=5">
+<link rel="stylesheet" href="../site.css?v=6">
 <script src="../site.js?v=5" defer></script>
 </head>
 <body>
@@ -70,6 +70,23 @@
   <div class="panel"><img src="../img/matlab-snr-time.png" width="1651" height="976" loading="lazy" alt="MATLAB plot of SNR over 10 seconds in 100 ms windows at 0, 8, 14 and 16 tiles. The 0 and 8 tile recordings stay steady near 41 and 28 dB. The 14 and 16 tile recordings sit around 15 to 20 dB and dip sharply at times, especially after 8 seconds."></div>
   <figcaption>SNR over time for four of the recordings. Up close the signal is steady. At 14 and 16 tiles it drops out for short moments, which is why the worst readings above are so much lower than the averages.</figcaption>
 </figure>
+<h2 id="requirements">Turning the measurements into system requirements</h2>
+<p>Before moving on to the schematic, the team wrote down the requirements the board has to meet. I worked on the transducer, drive and data sections, using the measurements and models above to put numbers on each one.</p>
+<dl class="specs">
+  <div><dt>Load at 55 kHz</dt><dd>409&nbsp;Ω at −77.6°</dd></div>
+  <div><dt>45–65 kHz load</dt><dd>~475 to 363&nbsp;Ω, mostly capacitive</dd></div>
+  <div><dt>Electrical Q at 55 kHz</dt><dd>≈ 4.5</dd></div>
+  <div><dt>Matched band</dt><dd>~43–68 kHz with 1.15&nbsp;mH</dd></div>
+  <div><dt>Range</dt><dd>0.5 to 60&nbsp;m, ~42&nbsp;dB level difference</dd></div>
+  <div><dt>Bit error target</dt><dd>10⁻⁴, needs Eb/N0 ≈ 12.3&nbsp;dB</dd></div>
+</dl>
+<ul>
+  <li><b>What the amplifier drives.</b> Across our band the transducer looks like about 360 to 475&nbsp;Ω, almost all of it capacitive. That set the requirement for impedance matching and sized the driver: unmatched, 30&nbsp;V peak only delivers about 0.24&nbsp;W while the amplifier supplies about 1.1&nbsp;VA.</li>
+  <li><b>Why 55&nbsp;kHz works.</b> The transducer’s second resonance is broad, with a Q near 1, and it covers the 45–65&nbsp;kHz band evenly. That backs up the carrier choice even though the spec sheet says 65&nbsp;kHz.</li>
+  <li><b>Range.</b> The board has to work from 0.5&nbsp;m up to 60&nbsp;m, the longest distance at the competition pool. That’s about a 42&nbsp;dB difference in received level, which the receiver has to handle without clipping up close.</li>
+  <li><b>Bit rate.</b> The transducer isn’t what limits the bit rate: it rings down in about 5&nbsp;µs, far shorter than a bit. The 20&nbsp;kHz band sets an upper bound of about 6.7&nbsp;kbit/s, and echoes in the pool will set the real number.</li>
+</ul>
+
 <h2 id="match">Matching the transducer to the driver</h2>
 <p>At 55&nbsp;kHz the transducer doesn’t look like a resistor. From the measured sweep it’s about 88&nbsp;Ω in series with −j400&nbsp;Ω, so it behaves mostly like a capacitor, and a 6&nbsp;V drive only pushes about 10&nbsp;mW into it.</p>
 <p>An inductor in series adds +j400&nbsp;Ω and cancels that. The inductor value is:</p>

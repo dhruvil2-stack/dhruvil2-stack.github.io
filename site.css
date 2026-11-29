@@ -398,3 +398,6 @@ img.zoomable { cursor: zoom-in; }
 }
 
 .hero .note { margin-top: var(--s-4); color: var(--ink-2); font-size: var(--fs-small); }
+
+.art p + .specs { margin-top: var(--s-5); }
+.art .specs + ul { margin-top: var(--s-5); }
