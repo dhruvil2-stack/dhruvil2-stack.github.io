@@ -93,8 +93,8 @@
 <div class="eq"><span><i>L</i> = 400&nbsp;Ω / (2π · 55&nbsp;kHz) ≈ 1.16&nbsp;mH</span><span>P<sub>matched</sub> / P<sub>unmatched</sub> = |<i>Z</i>|² / <i>R</i>² = 1 + <i>Q</i><sub>e</sub>² ≈ 21</span><span class="why">With the reactance gone, the amplifier sees about 88 Ω of plain resistance. Q<sub>e</sub> ≈ 4.5 is the transducer’s electrical Q at 55 kHz.</span></div>
 <p>I checked it in LTspice with the two-branch BVD model as the load, a 0.5&nbsp;Ω source resistance standing in for the amplifier, and the inductor stepped from almost nothing up to about 1.2&nbsp;mH. At 6&nbsp;V the power into the transducer in our band went from about 10&nbsp;mW to about 200&nbsp;mW.</p>
 <figure>
-  <div class="panel"><img src="../img/ltspice-unmatched.png" width="1910" height="446" loading="lazy" alt="LTspice plot of power into the transducer with no matching inductor, from 20 to 200 kHz. It stays around 10 mW across 45 to 65 kHz and peaks at about 147 mW near 152 kHz."></div>
-  <figcaption>Without the matching inductor (6&nbsp;V drive). Only about 10&nbsp;mW reaches the transducer in our band; the power peaks near 152&nbsp;kHz, at the transducer’s own main resonance.</figcaption>
+  <div class="panel"><img src="../img/ltspice-unmatched.png" width="1906" height="481" loading="lazy" alt="LTspice plot of power into the transducer with no matching inductor, from 20 to 200 kHz. It reads about 9.5 mW at 55 kHz, stays around 10 mW across 45 to 65 kHz and peaks at about 147 mW near 152 kHz."></div>
+  <figcaption>Without the matching inductor (6&nbsp;V drive). Only about 9.5&nbsp;mW reaches the transducer at 55&nbsp;kHz; the power peaks near 152&nbsp;kHz, at the transducer’s own main resonance.</figcaption>
 </figure>
 <figure>
   <div class="panel"><img src="../img/ltspice-matched.png" width="1917" height="494" loading="lazy" alt="LTspice plot of power into the transducer with the series matching inductor at 0.96, 1.2 and 1.44 mH. Each curve peaks at about 198 mW, near 62, 54 and 48 kHz."></div>
