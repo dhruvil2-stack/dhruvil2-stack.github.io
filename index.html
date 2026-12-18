@@ -1,58 +1,266 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf7ef">
 <title>Dhruvil Patel · Electrical Engineering Portfolio</title>
 <meta name="description" content="Electrical engineering projects by Dhruvil Patel, from a handheld music player to an underwater acoustic modem.">
 <style>
 *{box-sizing:border-box}
-body{margin:auto;width:min(94%,990px);padding:0 22px;background:#fafaf7;color:#1c2924;font:17px/1.58 Arial,sans-serif}
+body{margin:auto;width:min(94%,990px);padding:0 22px;background:#fbf7ef;color:#192940;font:17px/1.58 Arial,sans-serif}
 nav,header,footer,.work,.line{display:flex;justify-content:space-between;align-items:center;gap:22px}
-header{height:76px;border-bottom:1px solid #ccd4cd;font-size:15px}
-a{color:#186147;text-underline-offset:5px;text-decoration-thickness:1px}
+header{height:76px;border-bottom:1px solid #d9cfc1;font-size:15px}
+a{color:#9d4129;text-underline-offset:5px;text-decoration-thickness:1px}
 header a,h3 a,.visual{text-decoration:none;color:inherit}
-a:hover,a:focus-visible{text-decoration:underline;color:#08734b}
+a:hover,a:focus-visible{text-decoration:underline;color:#702c1b}
 h1,h2,h3,p{margin:0}h1,h3{font-family:Georgia,serif;font-weight:400;line-height:1.1}
 h1{font-size:clamp(50px,7vw,79px);letter-spacing:-.048em;margin:0 0 16px}
-.intro{padding:60px 0 52px}.intro p{font-size:clamp(18px,2.2vw,22px);max-width:705px;line-height:1.5;color:#425149}
-h2,.small{font:600 12px/1.45 'Courier New',monospace;text-transform:uppercase;letter-spacing:.105em;color:#226549}
-h2{border-bottom:1px solid #6b8275;padding-bottom:12px;font-size:13px}
-.work{gap:5%;padding:32px 0;border-bottom:1px solid #ccd4cd}
-.visual{width:40%;flex:none;display:grid;place-items:center;aspect-ratio:1.4;background:white;border:1px solid #dde4dc;overflow:hidden}
-.board{background-color:#e9eee6;background-image:linear-gradient(#3654380a 1px,transparent 1px),linear-gradient(90deg,#3654380a 1px,transparent 1px);background-size:18px 18px}
-img{width:96%;display:block}.board img{width:39%;transform:rotate(-10deg);mix-blend-mode:multiply;filter:drop-shadow(2px 6px 5px #16291c30)}
+.intro{padding:60px 0 52px}.intro p{font-size:clamp(18px,2.2vw,22px);max-width:705px;line-height:1.5;color:#394b60}
+h2,.small{font:600 12px/1.45 'Courier New',monospace;text-transform:uppercase;letter-spacing:.105em;color:#9d4129}
+h2{border-bottom:1px solid #998877;padding-bottom:12px;font-size:13px}
+.work{gap:5%;padding:32px 0;border-bottom:1px solid #d9cfc1}
+.visual{width:40%;flex:none;display:grid;place-items:center;aspect-ratio:1.4;background:white;border:1px solid #ddd2c2;overflow:hidden}
+.board{background-color:#f1e6d6;background-image:linear-gradient(#81533711 1px,transparent 1px),linear-gradient(90deg,#81533711 1px,transparent 1px);background-size:18px 18px}
+img{width:96%;display:block}.board img{width:39%;transform:rotate(-10deg);mix-blend-mode:multiply;filter:drop-shadow(2px 6px 5px #35221438)}
 h3{font-size:clamp(28px,3.4vw,36px);letter-spacing:-.035em;margin:9px 0 13px}
-p{color:#435149}.links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px;font-size:15px;font-weight:600}
-.line{padding:23px 0;border-bottom:1px solid #ccd4cd;align-items:baseline}.line a,.line strong{min-width:34%;font-weight:600}.line p{flex:1;font-size:16px}
-#experience{padding:62px 0}small{display:block;font-size:14px;font-weight:400;color:#56655e}
-footer{padding:32px 0 50px;border-top:1px solid #6b8275;flex-wrap:wrap;font-size:15px}
+p{color:#394b60}.links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px;font-size:15px;font-weight:600}
+.line{padding:23px 0;border-bottom:1px solid #d9cfc1;align-items:baseline}.line a,.line strong{min-width:34%;font-weight:600}.line p{flex:1;font-size:16px}
+#experience{padding:62px 0}small{display:block;font-size:14px;font-weight:400;color:#546173}
+footer{padding:32px 0 50px;border-top:1px solid #998877;flex-wrap:wrap;font-size:15px}
 @media(max-width:720px){body{width:100%;padding:0 21px}header{height:64px;font-size:14px}nav{gap:16px}header strong{display:none}header nav{width:100%;justify-content:space-between}.work,.line{display:block}.visual{width:100%;margin-bottom:21px;aspect-ratio:1.68}.board img{width:33%}.intro{padding:40px 0}.line p{margin-top:7px}#experience{padding:44px 0}.small{font-size:11px}}
-</style></head>
+article{padding:34px 0;border-bottom:1px solid #d9cfc1;scroll-margin-top:16px}
+.work{padding:0;border:0;gap:4%}.work>div{flex:1;min-width:0}
+figure{margin:0;width:45%;flex:none}.visual{width:100%;padding:0;cursor:zoom-in;position:relative;aspect-ratio:1.6}
+.visual:after{content:'+';position:absolute;right:6px;top:6px;font:22px/26px Arial;width:26px;background:#fbf7ef;color:#192940;border:1px solid #d9cfc1}
+.visual img{height:100%;width:100%;object-fit:contain;position:absolute}.board img{height:82%;width:auto}
+figcaption,.tools{display:flex;align-items:center;justify-content:space-between;gap:10px}
+figcaption{color:#546173;font-size:14px;min-height:44px}
+button{background:none;color:#9d4129;border:0;cursor:pointer;font:inherit;padding:0}
+.tools{gap:3px;flex-shrink:0;font:13px Arial}.tools button{width:36px;height:42px;font-size:21px}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #9d4129;outline-offset:2px}
+details{margin-top:20px;color:#394b60}summary{cursor:pointer;font-size:15px;font-weight:600;color:#9d4129}
+summary:hover,.tools button:hover{color:#702c1b}
+.notes{max-width:730px;margin:16px auto 0}.notes h4{font:normal 25px Georgia;margin:24px 0 10px;color:#192940}
+.notes p,.notes li{margin:10px 0}.notes ul,.notes ol{padding-left:22px}
+.notes details{padding:12px 0;border-top:1px solid #d9cfc1;margin:0}
+.eq,pre{overflow:auto;background:#f1e6d6;padding:14px}.eq span{display:block}
+table{display:block;overflow-x:auto;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid #d9cfc1}
+dt{font-weight:bold}dd{margin:0 0 12px}pre{background:#192940;color:#fbf7ef;font-size:14px}
+dialog{width:min(96vw,1450px);padding:12px;background:#fbf7ef;color:#192940;border:0}
+dialog::backdrop{background:#101d2ed9}dialog .tools{justify-content:center;gap:12px}
+dialog .tools button{width:auto;padding:0 8px;font-size:16px}
+.zoom{overflow:auto;max-height:74vh}.zoom img{width:100%;max-height:73vh;object-fit:contain}
+.zoom.large img{width:auto;max-width:none;max-height:none;min-width:100%}
+@media(max-width:720px){figure{width:100%;margin:18px 0 0}.work{display:flex;flex-direction:column-reverse;align-items:stretch}.visual{margin:0}article{padding:26px 0}details{margin-top:8px}h3{font-size:31px}}
+[hidden]{display:none!important}</style></head>
 <body>
 <header><strong>Electrical Engineering</strong><nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></header>
 <main id="main">
 <div class="intro"><h1>Dhruvil Patel</h1><p>I study electrical engineering at the University of Alberta. I build audio hardware and use lab measurements to understand how my designs perform.</p></div>
 <section id="projects"><h2>Selected projects</h2>
-<article class="work" id="mp3">
-<a class="visual board" href="projects/mp3-player.html"><img src="img/mp3-pcb-top.png" alt="Top copper and component pads on my four-layer player board"></a>
-<div><div class="small">Personal project · Altium / C++</div>
-<h3><a href="projects/mp3-player.html">Portable MP3 player</a></h3>
-<p>I wanted an offline music player I could carry every day. I designed and assembled a four-layer PCB, wrote the playback firmware and printed a case to fit the board and battery.</p>
-<div class="links"><a href="projects/mp3-player.html">Explore the design →</a><a href="https://drive.google.com/file/d/1-BPB9EZshVwInmu3_R_qBqkqG8TPMAxt/view?usp=sharing">Watch it play</a></div></div>
-</article>
-<article class="work" id="modem">
-<a class="visual" href="projects/acoustic-modem.html"><img src="img/matlab-bvd-fit.png" alt="Measured transducer impedance compared with two circuit models"></a>
-<div><div class="small">ARVP RoboSub · MATLAB / LTspice</div>
-<h3><a href="projects/acoustic-modem.html">Underwater acoustic modem</a></h3>
-<p>Our team uses sound to send data between submarines. I measured the piezo transducers and added a second resonance to my circuit model. That cut the RMS fit error from 18% to 3% for one transducer.</p>
-<div class="links"><a href="projects/acoustic-modem.html">See the measurements →</a></div></div>
-</article>
-<div class="line" id="beam"><a href="projects/ball-and-beam.html">Ball and beam control →</a><p>I characterized a DC motor and tuned a controller that balances a ball on a moving beam in under two seconds.</p></div>
-<div class="line" id="pid"><a href="projects/verilog-pid.html">Verilog PID controller →</a><p>I used a Python reference model and closed-loop simulation to find why my controller oscillated near its target.</p></div>
-</section>
-<section id="experience"><h2>Experience</h2>
+<article id="mp3"><div class="work">
+<figure aria-label="Portable MP3 player"><button type="button" class="visual board" aria-label="Enlarge Portable MP3 player figure"><img src="img/mp3-pcb-top.png" data-title="Rev 1 · PCB layout" alt="Top side of the MP3 player PCB, rendered from the Gerber files" ><img src="img/mp3-schematic.jpg" data-title="Rev 1 · Full schematic" alt="Full Altium schematic: digital half with USB-C, charger, ESP32 and I/O expander; analog half with VS1053 decoder, filters, LDOs and audio jack." hidden loading="lazy"></button>
+<figcaption><span aria-live="polite">Rev 1 · PCB layout</span><span class="tools"><button type="button" aria-label="Previous figure">←</button><span>1 / 2</span><button type="button" aria-label="Next figure">→</button></span></figcaption></figure>
+<div><div class="small">Personal project · Altium / C++</div><h3>Portable MP3 player</h3><p>I wanted an offline player I could carry every day. I designed and assembled the four-layer board, wrote the playback firmware and printed the case. The first version plays music from an SD card and charges over USB-C.</p><div class="links"><a href="https://drive.google.com/file/d/1-BPB9EZshVwInmu3_R_qBqkqG8TPMAxt/view?usp=sharing">Watch it play</a><a href="https://github.com/dhruvil2-stack/MP3-Player">GitHub</a></div></div></div>
+<details><summary>Board design and Rev 2 plans</summary><div class="notes">
+
+<h4>Board, firmware and power</h4>
+<ul>
+  <li>Wrote ESP32 firmware in C++ that streams audio from the SD card over SPI to the decoder and reads the buttons over I²C on an interrupt line.</li>
+  <li>Designed the power domains, with a firmware-gated P-MOSFET switch that powers down the analog rails in sleep.</li>
+  <li>Split the supply into separate analog and digital LDOs to keep noise out of the audio path.</li>
+  <li>Ran the ESP32 on a single core to stretch battery life.</li>
+  <li>Hand-assembled the board with a soldering iron and hot-air station.</li>
+</ul>
+
+
+<h4>What I’m changing in Rev 2</h4>
+<p>In the first player, the VS1053B decodes the music. For the next version I’m moving decoding to an STM32U3 so I can write my own equalizer and volume control. A separate DAC and headphone amplifier will handle the analog output.</p>
+<p>My next test is to measure how much current each stage draws with the screen off. I’ll use those measurements to decide how small the battery can be.</p>
+</div></details></article>
+<article id="modem"><div class="work">
+<figure aria-label="Underwater acoustic modem"><button type="button" class="visual" aria-label="Enlarge Underwater acoustic modem figure"><img src="img/matlab-bvd-fit.png" data-title="Impedance fit" alt="MATLAB figure with three plots from 20 to 200 kHz: impedance magnitude, impedance phase and model error. The two-branch model follows the measured curve closely, while the one-branch model is up to about 29 percent off below 60 kHz." ><img src="img/matlab-snr-distance.png" data-title="SNR vs. distance" alt="MATLAB plot of SNR of the 65 kHz tone against distance from 0 to 16 tiles at 5 V drive. The 10-second average falls from about 41 dB at 0 tiles to about 15 to 17 dB at 16 tiles. The worst readings drop below the 10 dB line from 12 tiles onward." hidden loading="lazy"><img src="img/matlab-snr-time.png" data-title="SNR over time" alt="MATLAB plot of SNR over 10 seconds in 100 ms windows at 0, 8, 14 and 16 tiles. The 0 and 8 tile recordings stay steady near 41 and 28 dB. The 14 and 16 tile recordings sit around 15 to 20 dB and dip sharply at times, especially after 8 seconds." hidden loading="lazy"><img src="img/pool-burst-scatter.png" data-title="Pool sweep · preliminary" alt="Scatter of detected spectral peak frequency against FFT peak magnitude for bursts at 20, 40 and 46 inches; most detections fall between 40 and 70 kHz." hidden loading="lazy"><img src="img/ltspice-unmatched.png" data-title="Unmatched · simulation" alt="LTspice plot of power into the transducer with no matching inductor, from 20 to 200 kHz. It reads about 9.5 mW at 55 kHz, stays around 10 mW across 45 to 65 kHz and peaks at about 147 mW near 152 kHz." hidden loading="lazy"><img src="img/ltspice-matched.png" data-title="Matched · simulation" alt="LTspice plot of power into the transducer with the series matching inductor at 0.96, 1.2 and 1.44 mH. Each curve peaks at about 198 mW, near 62, 54 and 48 kHz." hidden loading="lazy"><img src="img/t1-bvd-fit.png" data-title="Two resonances" alt="Three stacked plots from 20 to 200 kHz for Transducer 1: impedance magnitude, phase and model error. Measured is a solid line, the one-branch model blue dots, the two-branch model red dots. The one-branch error is 25 to 29 percent below 45 kHz; the two-branch error stays within a few percent." hidden loading="lazy"><img src="img/t1-peel-residual.png" data-title="Residual conductance" alt="Leftover conductance after subtracting C0 and branch 1, 20 to 130 kHz. Both passes show a broad hump peaking near 64.7 kHz. Above 100 kHz the first pass rises steeply while the second pass stays lower." hidden loading="lazy"></button>
+<figcaption><span aria-live="polite">Impedance fit</span><span class="tools"><button type="button" aria-label="Previous figure">←</button><span>1 / 8</span><button type="button" aria-label="Next figure">→</button></span></figcaption></figure>
+<div><div class="small">ARVP RoboSub · MATLAB / LTspice</div><h3>Underwater acoustic modem</h3><p>Our submarines communicate using sound. I measured the piezo transducers and added a second resonance to my circuit model. That cut the RMS fit error from 18% to 3% on one transducer.</p></div></div>
+<details><summary>Pool tests, modelling and circuit design</summary><div class="notes"><details><summary>Carrier selection and pool measurements</summary><div class="notes"><h4 id="axial">Ringing at 149 kHz</h4>
+<p>Ran a 20–200 kHz sweep at 9 separations and processed it with MATLAB FFT peak-finding. The strongest response was near 149 kHz, not the 65 kHz radial mode on the spec sheet, and a hand calculation matched it to the transducers’ length (axial) mode.</p>
+<h4 id="second">A second resonance near 55 kHz</h4>
+<p>The pool tests also showed a resonance near 55 kHz, and the modem now runs close to it. To pick the exact carrier, I suggested sending FSK bits at 50, 55, 60 and 65 kHz and keeping the frequency with the fewest bit errors.</p>
+<h4 id="band">The usable band</h4>
+<p>Rather than staying at the 65 kHz spec value, I argued for testing carriers in the pool. The team’s later sweeps peaked near 51 kHz and stayed fairly flat from about 45 to 60 kHz, which confirmed the band we can use.</p>
+<p>On October 17, ran a gated-pulse sweep (0.5 ms bursts, 300 steps from 30–80 kHz) with one Analog Discovery transmitting and one recording, at separations of 20, 40 and 46 inches, about 1.5 ft from the pool wall. The aim is to pick the best carrier frequency, bandwidth and link budget.</p>
+
+<h4 id="hop">Hopping between two tone pairs</h4>
+<p>The modem now uses frequency-hopped FSK near 55 kHz. One symbol uses 54 kHz for a 0 and 57 kHz for a 1, the next uses 55 kHz and 61 kHz, and the two sets alternate. That way, echoes of one symbol arrive while the receiver is listening on the other pair.</p>
+<p>The PWM frequency of the Arctos ESC, which was 60 kHz, has also been changed.</p>
+<h4>Pool testing</h4>
+<p>Helped run pool testing at NREF: impedance, Tx/Rx sensitivity and reciprocity, ring-down, and chirp matched-filter channel sounding. At 5 V drive the average SNR went from about 41 dB at 0 inches to 14.5–17 dB at 16 inches (41 cm), with the Analog Discovery’s own noise floor as the limit.</p>
+
+
+</div></details><details><summary>Transducer model and calculations</summary><div class="notes"><h4>Circuit models of the transducers</h4>
+<p>Recorded underwater impedance sweeps of both potted transducers and fitted Butterworth–Van Dyke (BVD) circuit models. A single branch missed Transducer 1 by 18% RMS; peeling out a second branch near 65 kHz brought it to 3.0%, and a least-squares refinement to 1.7%.</p>
+
+
+<h4>What I was modelling</h4>
+<p>The ARVP RoboSub team is building an FSK acoustic modem from potted piezoelectric transducers. To design the transmit driver in LTspice we need a circuit that behaves like the transducer, so the simulation sees the right load.</p>
+<p>On October 17 we swept the impedance of each transducer underwater from 20 to 200 kHz, three times each, and I averaged the runs point by point. The standard circuit for this is the Butterworth–Van Dyke (BVD) model: a capacitor C0 for the ceramic itself, in parallel with a series R–L–C branch that stands in for the mechanical vibration.</p>
+
+<h4>One branch wasn’t enough</h4>
+<p>The single-branch values come straight off the sweep. In admittance, Y = 1/Z, parallel parts simply add, so I worked there. The conductance G = Re(Y) peaks at the series resonance, f<sub>s</sub> = 151.7 kHz, and at that frequency L and C cancel, leaving only R. The resistance R<sub>s</sub> peaks at the anti-resonance, f<sub>p</sub> = 174.2 kHz.</p>
+<div class="eq">
+  <span>R<sub>1</sub> = 1 / G(<i>f</i><sub>s</sub>),&nbsp;&nbsp; C<sub>0</sub> = B(<i>f</i><sub>s</sub>) / 2π<i>f</i><sub>s</sub></span>
+  <span>C<sub>1</sub> = C<sub>0</sub> [ (<i>f</i><sub>p</sub>/<i>f</i><sub>s</sub>)² − 1 ],&nbsp;&nbsp; L<sub>1</sub> = 1 / (2π<i>f</i><sub>s</sub>)² C<sub>1</sub></span>
+  <span class="why">B = Im(Y) is the susceptance. At f<sub>s</sub> the branch is purely resistive, so all of B there belongs to C0.</span>
+</div>
+<p>That gave C0 = 4.46 nF, R1 = 122 Ω and Q ≈ 6 for the main mode. The model fits the resonance well, but below about 60 kHz it sits far above the measurement: 18.0% RMS error over the sweep and up to 29% near 40 kHz. That’s where our carrier band is, 45 to 65 kHz.</p>
+
+
+<h4>Why the second branch is hard to measure</h4>
+<p>The extra error is a second, weaker vibration mode. Transducers with more than one resonance need one R–L–C branch per mode. To find the second branch, the obvious move is to subtract C0 and branch 1 from the measured admittance and look at what’s left.</p>
+<p>The problem is that C0 and R1 were read at 151.7 kHz, and the second branch is still contributing a little conductance and susceptance there. So C0 and branch 1 are slightly wrong until branch 2 is known, and branch 2 can’t be measured until C0 and branch 1 are right.</p>
+
+<h4>Separating them in two passes</h4>
+<p>My script estimates both, corrects them, and then runs the same steps a second time.</p>
+<ol>
+  <li><b>Subtract what you have.</b> Using the current C0 and branch 1, compute what’s left over:
+    <div class="eq"><span>Y<sub>left</sub> = Y − <i>j</i>ωC<sub>0</sub> − 1 / Z<sub>1</sub></span><span class="why">Z<sub>1</sub> = R<sub>1</sub> + <i>j</i>ωL<sub>1</sub> + 1/<i>j</i>ωC<sub>1</sub>, the branch 1 impedance at every frequency.</span></div></li>
+  <li><b>Find the hump.</b> The leftover conductance has a broad peak. I only search 30 to 100 kHz, because residue from the main mode piles up near 150 kHz. The peak sits at f<sub>2</sub> = 64.7 kHz, and R<sub>2</sub> = 1/G<sub>left,max</sub> = 1816 Ω.</li>
+  <li><b>Get its Q from one side.</b> The high side of the hump runs into branch 1, so I only use the low side: step left from the peak to half height, interpolate to land on it exactly, and use
+    <div class="eq"><span>Q<sub>2</sub> = 1 / ( <i>f</i><sub>2</sub>/<i>f</i><sub>lo</sub> − <i>f</i><sub>lo</sub>/<i>f</i><sub>2</sub> ) ≈ 1.06</span><span>L<sub>2</sub> = Q<sub>2</sub>R<sub>2</sub> / 2π<i>f</i><sub>2</sub>,&nbsp;&nbsp; C<sub>2</sub> = 1 / 2π<i>f</i><sub>2</sub>Q<sub>2</sub>R<sub>2</sub></span></div></li>
+  <li><b>Take branch 2 back out of the first readings.</b> Now that it’s known, remove its share at f<sub>s</sub> and redo branch 1:
+    <div class="eq"><span>C<sub>0</sub> = [ B(<i>f</i><sub>s</sub>) − Im Y<sub>2</sub>(<i>f</i><sub>s</sub>) ] / 2π<i>f</i><sub>s</sub></span><span>R<sub>1</sub> = 1 / [ G(<i>f</i><sub>s</sub>) − Re Y<sub>2</sub>(<i>f</i><sub>s</sub>) ]</span></div>
+    then recompute C1 and L1 with the new C0. On the second pass the loop starts from these corrected values.</li>
+</ol>
+
+<p>Two passes were enough: the second barely moved the numbers. The correction took C0 from 4.46 to 4.69 nF and R1 from 121.7 to 123.4 Ω.</p>
+
+<h4>What came out</h4>
+<table>
+  <thead><tr><th>Transducer 1</th><th>R</th><th>L</th><th>C</th><th>Resonance</th></tr></thead>
+  <tbody>
+    <tr><td>C0 (static)</td><td></td><td></td><td class="n">4.69 nF</td><td></td></tr>
+    <tr><td>Branch 1, main mode</td><td class="n">123 Ω</td><td class="n">0.738 mH</td><td class="n">1.49 nF</td><td class="n">151.7 kHz, Q ≈ 5.7</td></tr>
+    <tr><td>Branch 2, second mode</td><td class="n">1816 Ω</td><td class="n">4.75 mH</td><td class="n">1.27 nF</td><td class="n">64.7 kHz, Q ≈ 1.06</td></tr>
+  </tbody>
+</table>
+<p>The RMS error over the whole sweep went from 18.0% to 3.0%, and inside the 45–65 kHz carrier band from 17.2% to 1.1%. Afterwards I added a least-squares refinement with MATLAB’s fminsearch, a Nelder–Mead search, started from the peeled values. It brought the overall error to 1.7%, and it was needed on Transducer 2, where the coarse sweep grid had missed the true peak.</p>
+<p>The second mode is broad, with a Q near 1, and it sits on our carrier band. Because of that, the transducer can cover 45–65 kHz without smearing bits, and the model gives the transmit driver the right load there.</p>
+
+<h4>Checking it in the pool</h4>
+<p>The model says the band around 45–65 kHz is usable. The same day we ran a gated-pulse sweep from 30 to 80 kHz at 20, 40 and 46 inches. The detections cluster between about 40 and 70 kHz, which agrees, though we’re still validating this data before using it for decisions.</p>
+
+
+
+
+</div></details><details><summary>Power transfer and transmit circuit</summary><div class="notes"><h4 id="requirements">Turning the measurements into system requirements</h4>
+<p>Before moving on to the schematic, the team wrote down the requirements the board has to meet. I worked on the transducer, drive and data sections, using the measurements and models above to put numbers on each one.</p>
+<dl class="specs">
+  <div><dt>Load at 55 kHz</dt><dd>409&nbsp;Ω at −77.6°</dd></div>
+  <div><dt>45–65 kHz load</dt><dd>~475 to 363&nbsp;Ω, mostly capacitive</dd></div>
+  <div><dt>Electrical Q at 55 kHz</dt><dd>≈ 4.5</dd></div>
+  <div><dt>Matching inductor</dt><dd>1.2&nbsp;mH series, peak ~53.5&nbsp;kHz</dd></div>
+  <div><dt>Range</dt><dd>0.5 to 60&nbsp;m, ~42&nbsp;dB level difference</dd></div>
+  <div><dt>Bit error target</dt><dd>10⁻⁴, needs Eb/N0 ≈ 12.3&nbsp;dB</dd></div>
+</dl>
+<ul>
+  <li><b>What the amplifier drives.</b> Across our band the transducer looks like about 360 to 475&nbsp;Ω, almost all of it capacitive. That set the requirement for impedance matching and sized the driver: unmatched, 30&nbsp;V peak only delivers about 0.24&nbsp;W while the amplifier supplies about 1.1&nbsp;VA.</li>
+  <li><b>Why 55&nbsp;kHz works.</b> The transducer’s second resonance is broad, with a Q near 1, and it covers the 45–65&nbsp;kHz band evenly. That backs up the carrier choice even though the spec sheet says 65&nbsp;kHz.</li>
+  <li><b>Range.</b> The board has to work from 0.5&nbsp;m up to 60&nbsp;m, the longest distance at the competition pool. That’s about a 42&nbsp;dB difference in received level, which the receiver has to handle without clipping up close.</li>
+  <li><b>Bit rate.</b> The transducer isn’t what limits the bit rate: it rings down in about 5&nbsp;µs, far shorter than a bit. The 20&nbsp;kHz band sets an upper bound of about 6.7&nbsp;kbit/s, and echoes in the pool will set the real number.</li>
+</ul>
+
+<h4 id="match">Matching the transducer to the driver</h4>
+<p>At 55&nbsp;kHz the transducer doesn’t look like a resistor. From the measured sweep it’s about 88&nbsp;Ω in series with −j400&nbsp;Ω, so it behaves mostly like a capacitor, and a 6&nbsp;V drive only pushes about 10&nbsp;mW into it.</p>
+<p>An inductor in series adds +j400&nbsp;Ω and cancels that. The inductor value is:</p>
+<div class="eq"><span><i>L</i> = 400&nbsp;Ω / (2π · 55&nbsp;kHz) ≈ 1.16&nbsp;mH</span><span>P<sub>matched</sub> / P<sub>unmatched</sub> = |<i>Z</i>|² / <i>R</i>² = 1 + <i>Q</i><sub>e</sub>² ≈ 21</span><span class="why">With the reactance gone, the amplifier sees about 88 Ω of plain resistance. Q<sub>e</sub> ≈ 4.5 is the transducer’s electrical Q at 55 kHz.</span></div>
+<p>I checked it in LTspice with the two-branch BVD model as the load, a 0.5&nbsp;Ω source resistance standing in for the amplifier, and the inductor stepped from almost nothing up to about 1.2&nbsp;mH. At 6&nbsp;V the power into the transducer in our band went from about 10&nbsp;mW to about 200&nbsp;mW.</p>
+
+
+<p>Without the inductor, the transducer takes power most easily at its own main resonance near 150&nbsp;kHz, which is outside our band. The inductor moves that peak down to the carrier. The trade-offs are that the transducer now sees about 27&nbsp;V, the amplifier has to supply about 67&nbsp;mA, and the gain is narrow, with the 45 and 65&nbsp;kHz band edges a few dB below the peak.</p>
+<p>For the actual part I chose a YJYCOIN YPRH1209-122M: 1.2&nbsp;mH, 1.33&nbsp;Ω of winding resistance, rated for 0.64&nbsp;A and shielded. At its nominal value it peaks at about 53.5&nbsp;kHz in LTspice, which is within about 1% of the peak power at our 55&nbsp;kHz carrier, and the 45 and 65&nbsp;kHz band edges come out evenly at about 60&nbsp;mW each at 6&nbsp;V. It’s a ±20% part, so a real unit could tune anywhere from about 48.5 to 62&nbsp;kHz. Each inductor gets measured on the Analog Discovery before assembly.</p>
+<h4>The transmit chain</h4>
+<p>Built a 2-FSK modem simulation in MATLAB to estimate bit errors under noise.</p>
+<p>Now on the Tx chain, simulating the Tx and Rx circuits in LTspice around the OPA365 op-amp as the team moves into hardware prototypes. I also suggested reviewing the team’s older modem PCB design and carrying over any changes that would make a real difference.</p>
+<p>That older design drives the transducer with a class D amplifier. We found too much noise on the digital side, so the team is looking at adding a 6th-order Sallen–Key high-pass filter. I’ve built the upgraded receive filtering in LTspice, but we don’t have the hardware for it yet.</p>
+<h4 id="monitor">Letting the STM32 see the transmit signal</h4>
+<p>I went through the old modem design and rebuilt its transmit monitor in LTspice, using TI’s OPA365 op-amp model. Its job is to let the STM32’s ADC read the signal we’re sending to the transducer. That signal is tens of volts and swings above and below zero, while the ADC only reads 0 to 3&nbsp;V.</p>
+<ul>
+  <li>A resistor divider shrinks the signal. With the original values it’s cut to about 1/201, so 27&nbsp;V peak becomes about 134&nbsp;mV. The divider is around 200&nbsp;kΩ, far larger than the transducer’s roughly 400&nbsp;Ω, so it barely loads the transmit line.</li>
+  <li>A capacitor blocks the DC, and a 1&nbsp;MΩ resistor re-centres the signal at 1.5&nbsp;V, the middle of the ADC’s range.</li>
+  <li>The OPA365 is wired as a voltage follower (gain of 1). It doesn’t amplify anything; it gives the ADC a low-impedance source instead of the high-impedance divider.</li>
+  <li>A 100&nbsp;Ω and 1&nbsp;nF RC low-pass sits between the op-amp and the ADC pin. The capacitor supplies the charge the ADC grabs each time it samples, and the filter cuts noise above about 1.6&nbsp;MHz, well above our 55&nbsp;kHz carrier.</li>
+</ul>
+<p>With the original 1/201 divider, the signal only uses about 9% of the ADC’s range, because it was sized for the old drive stage, which put much higher voltages on the transducer. A smaller divider of about 1/40 would let a 55&nbsp;V peak signal use most of the range.</p>
+</div></details></div></details></article>
+<article id="beam"><div class="work">
+<figure aria-label="Ball and beam control"><button type="button" class="visual" aria-label="Enlarge Ball and beam control figure"><img src="img/ball-beam-step.png" data-title="Motor position · hardware vs. simulation" alt="Motor position step response over 10 seconds; the hardware trace closely overlays the simulation." ></button>
+<figcaption><span aria-live="polite">Motor position · hardware vs. simulation</span></figcaption></figure>
+<div><div class="small">Course project · MATLAB / Simulink</div><h3>Ball and beam control</h3><p>I measured a DC motor and used the results to design a controller that balances a ball on a moving beam. On hardware, the ball settled in under two seconds with less than 10% overshoot.</p><div class="links"><a href="https://github.com/dhruvil2-stack/Ball-and-Beam-Balancer">GitHub</a></div></div></div>
+<details><summary>Motor tests and controller design</summary><div class="notes">
+<h4>From motor model to hardware</h4>
+<ul>
+  <li>Characterized the DC motor from oscilloscope and bench data. Torque constant and rotor inertia matched the datasheet within about 5%.</li>
+  <li>Built first- and second-order plant models in Simulink and validated them against hardware with hardware-in-the-loop testing on an MF634 I/O board.</li>
+  <li>Compared voltage-mode and current-mode motor control in simulation, then chose cascaded PI current and velocity loops with a lead compensator for position, including anti-windup.</li>
+</ul>
+
+
+</div></details></article>
+<article id="pid"><div class="work">
+<figure aria-label="Verilog PID controller"><button type="button" class="visual" aria-label="Enlarge Verilog PID controller figure"><img src="img/pid-step.png" data-title="Simulated response before and after the fix" alt="Closed-loop step response of the PID RTL: original design oscillates between about 823 and 1047, fixed design settles at 1000." ></button>
+<figcaption><span aria-live="polite">Simulated response before and after the fix</span></figcaption></figure>
+<div><div class="small">Personal project · Verilog / Python</div><h3>Verilog PID controller</h3><p>My controller passed 6,980 test vectors but oscillated in a closed-loop simulation. I changed how it handled small errors, and the simulated output settled within 0.4% of the target.</p></div></div>
+<details><summary>Testbench and Verilog fix</summary><div class="notes">
+<h4>Testing it against 6,980 vectors</h4>
+<ul>
+  <li>Built a vector-driven, self-checking testbench and a test plan covering 20+ edge-case classes: deadband boundaries, full-scale ±32767 inputs and swings, saturation limits, integrator windup and release, ramps and random inputs.</li>
+  <li>Wrote Python scripts that generate test vectors and a bit-exact reference model, so every output is compared automatically. All 6,980 vectors match.</li>
+  <li>Checked the testbench itself by planting bugs: a logical instead of arithmetic shift, a 16-bit error delta, and removed saturation. It flagged all three, with 3,434, 48 and 2,879 mismatches.</li>
+</ul>
+<h4>The controller that never settled</h4>
+<p>Put the RTL in a closed loop with a plant model. With the original deadband logic the output never settles: zeroing the output and wiping the integrator each time the error reaches ±3 kicks the plant back out, causing a limit cycle that swings between about 82% and 105% of the setpoint.</p>
+<p>Fixed it by holding the output and freezing the integrator inside the deadband. The loop now settles to within ±0.4%.</p>
+<pre aria-label="Deadband fix in Verilog"><code><span class="c">// DEADBAND: close enough, stop pushing</span>
+if (i_error &gt;= -16'sd3 &amp;&amp; i_error &lt;= 16'sd3) begin
+<span class="del">-   o_control    &lt;= 0;</span>
+<span class="del">-   integral_acc &lt;= 0;</span>
++   o_control    &lt;= o_control;     // hold last output
++   integral_acc &lt;= integral_acc;  // freeze integrator
+end</code></pre>
+
+</div></details></article>
+</section><section id="experience"><h2>Experience</h2>
 <div class="line"><strong>Ciena<small>Incoming · Jan – Aug 2027</small></strong><p>Optical Performance Lab Verification and Testing Co-op in Ottawa.</p></div>
 <div class="line"><strong>ARVP · University of Alberta<small>Jul 2026 – Present</small></strong><p>Electrical team member working on acoustic testing, transducer modelling and the modem’s transmit circuit.</p></div>
 <div class="line"><strong>North American Construction Group<small>Apr – Dec 2025</small></strong><p>Project Coordinator Student at Suncor Base Mine. I maintained project records, tracked equipment activity and prepared daily reports for the site team.</p></div>
 </section></main>
 <footer id="contact"><a href="mailto:dhruvil2@ualberta.ca">dhruvil2@ualberta.ca</a><nav><a href="https://github.com/dhruvil2-stack">GitHub</a><a href="https://www.linkedin.com/in/dhruvil-patel-305774300/">LinkedIn</a></nav></footer>
-</body></html>
+<dialog aria-label="Enlarged project figure"><div class="tools"><button id="prev">← Prev</button><button id="size">Zoom in</button><button id="next">Next →</button><button id="close">Close</button></div><div class="zoom"><img alt=""></div><div id="caption" aria-live="polite"></div></dialog>
+<script>
+const $=s=>document.querySelector(s), dlg=$('dialog'),zoom=$('.zoom');
+let active;
+function resetZoom(){zoom.classList.remove('large');$('#size').textContent='Zoom in';zoom.scrollTo(0,0)}
+for(const fig of document.querySelectorAll('figure')){
+ const pics=[...fig.querySelectorAll('img')], trigger=fig.querySelector('.visual'), controls=fig.querySelectorAll('.tools button');
+ let i=0;
+ function show(step){
+  i=(i+step+pics.length)%pics.length;
+  pics.forEach((pic,j)=>pic.hidden=j!==i);
+  const pic=pics[i];
+  trigger.classList.toggle('board',pic.src.endsWith('mp3-pcb-top.png'));
+  fig.querySelector('figcaption span').textContent=pic.dataset.title;
+  if(controls.length)fig.querySelector('.tools span').textContent=(i+1)+' / '+pics.length;
+  if(dlg.open){
+   resetZoom();$('.zoom img').src=pic.src;$('.zoom img').alt=pic.alt;
+   $('#caption').textContent=pic.dataset.title;
+   $('#prev').hidden=$('#next').hidden=pics.length===1;
+  }
+ }
+ controls.forEach((b,j)=>b.onclick=()=>show(j?1:-1));
+ trigger.onclick=()=>{active=show;dlg.showModal();show(0);$('#close').focus()};
+}
+$('#close').onclick=()=>dlg.close();
+$('#prev').onclick=()=>active(-1);$('#next').onclick=()=>active(1);
+$('#size').onclick=()=>{if(zoom.classList.contains('large')) resetZoom();else{zoom.classList.add('large');$('#size').textContent='Fit'}};
+dlg.onkeydown=e=>{if(!zoom.classList.contains('large')&&['ArrowLeft','ArrowRight'].includes(e.key))active(e.key==='ArrowLeft'?-1:1)};
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+</script></body></html>
