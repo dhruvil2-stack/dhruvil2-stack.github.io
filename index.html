@@ -1,207 +1,58 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dhruvil Patel · Electrical engineering student</title>
-<meta name="description" content="Dhruvil Patel, third-year electrical engineering student at the University of Alberta. Things I’ve built, the problems I ran into and how I fixed them.">
-<meta name="theme-color" content="#f5f7f3">
-<link rel="preconnect" href="https://api.fontshare.com">
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambarino@400&f[]=general-sans@400,500&display=swap">
-<link rel="stylesheet" href="site.css?v=6">
-<script src="site.js?v=5" defer></script>
-</head>
-<body id="top">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
-  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 5.8v12.4a.8.8 0 0 0 1.2.7l10-6.2a.8.8 0 0 0 0-1.4l-10-6.2a.8.8 0 0 0-1.2.7z"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.8 7 8.2 6 8.2-6"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
-  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/></symbol>
-</svg>
-<a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-  <a class="mark" href="./">Dhruvil Patel</a>
-  <nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
-</header>
-
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhruvil Patel · Electrical Engineering Portfolio</title>
+<meta name="description" content="Electrical engineering projects by Dhruvil Patel, from a handheld music player to an underwater acoustic modem.">
+<style>
+*{box-sizing:border-box}
+body{margin:auto;width:min(94%,990px);padding:0 22px;background:#fafaf7;color:#1c2924;font:17px/1.58 Arial,sans-serif}
+nav,header,footer,.work,.line{display:flex;justify-content:space-between;align-items:center;gap:22px}
+header{height:76px;border-bottom:1px solid #ccd4cd;font-size:15px}
+a{color:#186147;text-underline-offset:5px;text-decoration-thickness:1px}
+header a,h3 a,.visual{text-decoration:none;color:inherit}
+a:hover,a:focus-visible{text-decoration:underline;color:#08734b}
+h1,h2,h3,p{margin:0}h1,h3{font-family:Georgia,serif;font-weight:400;line-height:1.1}
+h1{font-size:clamp(50px,7vw,79px);letter-spacing:-.048em;margin:0 0 16px}
+.intro{padding:60px 0 52px}.intro p{font-size:clamp(18px,2.2vw,22px);max-width:705px;line-height:1.5;color:#425149}
+h2,.small{font:600 12px/1.45 'Courier New',monospace;text-transform:uppercase;letter-spacing:.105em;color:#226549}
+h2{border-bottom:1px solid #6b8275;padding-bottom:12px;font-size:13px}
+.work{gap:5%;padding:32px 0;border-bottom:1px solid #ccd4cd}
+.visual{width:40%;flex:none;display:grid;place-items:center;aspect-ratio:1.4;background:white;border:1px solid #dde4dc;overflow:hidden}
+.board{background-color:#e9eee6;background-image:linear-gradient(#3654380a 1px,transparent 1px),linear-gradient(90deg,#3654380a 1px,transparent 1px);background-size:18px 18px}
+img{width:96%;display:block}.board img{width:39%;transform:rotate(-10deg);mix-blend-mode:multiply;filter:drop-shadow(2px 6px 5px #16291c30)}
+h3{font-size:clamp(28px,3.4vw,36px);letter-spacing:-.035em;margin:9px 0 13px}
+p{color:#435149}.links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px;font-size:15px;font-weight:600}
+.line{padding:23px 0;border-bottom:1px solid #ccd4cd;align-items:baseline}.line a,.line strong{min-width:34%;font-weight:600}.line p{flex:1;font-size:16px}
+#experience{padding:62px 0}small{display:block;font-size:14px;font-weight:400;color:#56655e}
+footer{padding:32px 0 50px;border-top:1px solid #6b8275;flex-wrap:wrap;font-size:15px}
+@media(max-width:720px){body{width:100%;padding:0 21px}header{height:64px;font-size:14px}nav{gap:16px}header strong{display:none}header nav{width:100%;justify-content:space-between}.work,.line{display:block}.visual{width:100%;margin-bottom:21px;aspect-ratio:1.68}.board img{width:33%}.intro{padding:40px 0}.line p{margin-top:7px}#experience{padding:44px 0}.small{font-size:11px}}
+</style></head>
+<body>
+<header><strong>Electrical Engineering</strong><nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></header>
 <main id="main">
-<section class="hero" aria-labelledby="intro-h">
-  <div>
-    <h1 id="intro-h">Dhruvil Patel</h1>
-    <p class="lead">I’m a third-year electrical engineering student at the University&nbsp;of&nbsp;Alberta. These are the things I’ve built, what went wrong along the way, and how I fixed&nbsp;it.</p>
-    <p class="hero-links"><a class="textlink" href="mailto:dhruvil2@ualberta.ca"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"></use></svg>Email</a><a class="textlink" href="https://github.com/dhruvil2-stack">GitHub<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"></use></svg></a><a class="textlink" href="https://www.linkedin.com/in/dhruvil-patel-305774300/">LinkedIn<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"></use></svg></a></p>
-  </div>
-  <nav class="toc" aria-label="Projects on this page">
-    <ul>
-      <li><a href="#modem"><span class="t">Underwater acoustic modem</span><span class="s">ARVP RoboSub team</span><svg class="i i-d" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"></use></svg></a></li>
-      <li><a href="#mp3"><span class="t">MP3 player</span><span class="s">Personal project</span><svg class="i i-d" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"></use></svg></a></li>
-      <li><a href="#beam"><span class="t">Ball and beam control system</span><span class="s">Course project</span><svg class="i i-d" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"></use></svg></a></li>
-      <li><a href="#pid"><span class="t">Verilog PID controller</span><span class="s">Personal project</span><svg class="i i-d" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"></use></svg></a></li>
-    </ul>
-  </nav>
+<div class="intro"><h1>Dhruvil Patel</h1><p>I study electrical engineering at the University of Alberta. I build audio hardware and use lab measurements to understand how my designs perform.</p></div>
+<section id="projects"><h2>Selected projects</h2>
+<article class="work" id="mp3">
+<a class="visual board" href="projects/mp3-player.html"><img src="img/mp3-pcb-top.png" alt="Top copper and component pads on my four-layer player board"></a>
+<div><div class="small">Personal project · Altium / C++</div>
+<h3><a href="projects/mp3-player.html">Portable MP3 player</a></h3>
+<p>I wanted an offline music player I could carry every day. I designed and assembled a four-layer PCB, wrote the playback firmware and printed a case to fit the board and battery.</p>
+<div class="links"><a href="projects/mp3-player.html">Explore the design →</a><a href="https://drive.google.com/file/d/1-BPB9EZshVwInmu3_R_qBqkqG8TPMAxt/view?usp=sharing">Watch it play</a></div></div>
+</article>
+<article class="work" id="modem">
+<a class="visual" href="projects/acoustic-modem.html"><img src="img/matlab-bvd-fit.png" alt="Measured transducer impedance compared with two circuit models"></a>
+<div><div class="small">ARVP RoboSub · MATLAB / LTspice</div>
+<h3><a href="projects/acoustic-modem.html">Underwater acoustic modem</a></h3>
+<p>Our team uses sound to send data between submarines. I measured the piezo transducers and added a second resonance to my circuit model. That cut the RMS fit error from 18% to 3% for one transducer.</p>
+<div class="links"><a href="projects/acoustic-modem.html">See the measurements →</a></div></div>
+</article>
+<div class="line" id="beam"><a href="projects/ball-and-beam.html">Ball and beam control →</a><p>I characterized a DC motor and tuned a controller that balances a ball on a moving beam in under two seconds.</p></div>
+<div class="line" id="pid"><a href="projects/verilog-pid.html">Verilog PID controller →</a><p>I used a Python reference model and closed-loop simulation to find why my controller oscillated near its target.</p></div>
 </section>
-
-<section class="projects" id="projects" aria-labelledby="projects-h">
-  <div class="sec-head">
-    <h2 id="projects-h">Projects</h2>
-  </div>
-  <article class="proj" id="modem">
-    <div class="top">
-      <a class="pic panel" href="projects/acoustic-modem.html" tabindex="-1" aria-hidden="true"><img src="img/matlab-bvd-fit.png" width="1660" height="981" alt="My MATLAB figure: measured impedance of a transducer from 20 to 200 kHz against the one-branch and two-branch circuit models, with the error of each"></a>
-      <div class="info">
-        <h3><a href="projects/acoustic-modem.html">Underwater acoustic modem</a></h3>
-        <p class="where">ARVP RoboSub team · <span class="num">Jul 2026</span> – now</p>
-        <p class="desc">I’m on the team building an acoustic modem so ARVP’s submarines can send data to each other underwater. My part has been testing and modelling the piezo transducers, and designing the transmit circuit.</p>
-        <p class="why"><b>Why:</b> Radio barely travels through water, so the subs have to talk using sound.</p>
-        <p class="used">MATLAB · LTspice · Analog Discovery 2</p>
-        <p class="more"><a class="textlink" href="projects/acoustic-modem.html">Full write-up<svg class="i i-r" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"></use></svg></a></p>
-      </div>
-    </div>
-    <dl class="story">
-      <div><dt>The problem I ran into</dt><dd>The transducers are rated for 65&nbsp;kHz, but in the pool they responded most strongly near 149&nbsp;kHz. My first circuit model of them was also off by 18%.</dd></div>
-      <div><dt>How I fixed it</dt><dd>A hand calculation matched the 149&nbsp;kHz peak to the tube vibrating along its length. I argued for testing carriers in the pool, which showed a usable band around 45–60&nbsp;kHz, and I rebuilt the model with a second resonance.</dd></div>
-      <div><dt>What it improved</dt><dd>Model error dropped from 18% to 3%. With an accurate model, I sized a matching inductor that gets about 21 times more power into the transducer in simulation.</dd></div>
-    </dl>
-  </article>
-
-  <article class="proj" id="mp3">
-    <div class="top">
-      <a class="pic panel board" href="projects/mp3-player.html" tabindex="-1" aria-hidden="true"><img src="img/mp3-pcb-top.png" width="460" height="658" loading="lazy" alt="Top side of my MP3 player circuit board, rendered from the Gerber files"></a>
-      <div class="info">
-        <h3><a href="projects/mp3-player.html">MP3 player</a></h3>
-        <p class="where">Personal project · <span class="num">2026</span></p>
-        <p class="desc">An offline music player I designed from scratch: a 4-layer circuit board, the firmware and a 3D-printed case. It plays from an SD card and runs about 17&nbsp;hours per charge.</p>
-        <p class="why"><b>Why:</b> Paying for music streaming subscriptions for my family got too expensive, so I built my own player. I ended up using it every day.</p>
-        <p class="used">ESP32 · C++ · Altium · Fusion 360</p>
-        <p class="more"><a class="textlink" href="projects/mp3-player.html">Full write-up<svg class="i i-r" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"></use></svg></a><a class="textlink" href="https://drive.google.com/file/d/1-BPB9EZshVwInmu3_R_qBqkqG8TPMAxt/view?usp=sharing"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"></use></svg>Watch it play music</a></p>
-      </div>
-    </div>
-    <dl class="story">
-      <div><dt>The problem I ran into</dt><dd>It kept resetting in the middle of songs. Measuring the 3.3&nbsp;V supply showed it dipping by about 350&nbsp;mV whenever I skipped a track.</dd></div>
-      <div><dt>How I fixed it</dt><dd>I wrote a Python script to measure the supply under five different loads, found that skipping was the only one that failed, and swapped the 22&nbsp;µF bulk capacitor for 100&nbsp;µF.</dd></div>
-      <div><dt>What it improved</dt><dd>The skipping test now passes. The heaviest case, full volume with rapid skipping, still dips, so it isn’t completely solved.</dd></div>
-    </dl>
-  </article>
-
-  <article class="proj" id="beam">
-    <div class="top">
-      <a class="pic panel" href="projects/ball-and-beam.html" tabindex="-1" aria-hidden="true"><img src="img/ball-beam-step.png" width="1467" height="922" loading="lazy" alt="Motor position step response, simulation against hardware"></a>
-      <div class="info">
-        <h3><a href="projects/ball-and-beam.html">Ball and beam control system</a></h3>
-        <p class="where">Course project</p>
-        <p class="desc">A controller that balances a ball on a motor-driven beam, taken from measuring the motor through to running on real hardware.</p>
-        <p class="why"><b>Why:</b> It was a controls course project. The goal was a controller that works on the actual hardware, and matches what the simulation predicts.</p>
-        <p class="used">MATLAB · Simulink Real-Time</p>
-        <p class="more"><a class="textlink" href="projects/ball-and-beam.html">Full write-up<svg class="i i-r" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"></use></svg></a></p>
-      </div>
-    </div>
-    <dl class="story">
-      <div><dt>The problem I ran into</dt><dd>A controller is only as good as the motor model behind it, and I had to choose between controlling the motor by voltage or by current.</dd></div>
-      <div><dt>How I fixed it</dt><dd>I measured the motor on the bench until its torque constant and inertia matched the datasheet within about 5%, compared both approaches in simulation, and went with cascaded current and velocity loops plus a lead compensator for position.</dd></div>
-      <div><dt>What it improved</dt><dd>On hardware the ball settles in under 2&nbsp;seconds with no steady-state error and under 10% overshoot, and it recovers from a disturbance in under 200&nbsp;ms.</dd></div>
-    </dl>
-  </article>
-
-  <article class="proj" id="pid">
-    <div class="top">
-      <a class="pic panel dark" href="projects/verilog-pid.html" tabindex="-1" aria-hidden="true"><img src="img/pid-step.png" width="1500" height="930" loading="lazy" alt="Closed-loop step response: the original design keeps oscillating, the fixed design settles"></a>
-      <div class="info">
-        <h3><a href="projects/verilog-pid.html">Verilog PID controller</a></h3>
-        <p class="where">Personal project</p>
-        <p class="desc">A PID controller written in Verilog with fixed-point math, plus a testbench that checks every output automatically against a Python reference model.</p>
-        <p class="why"><b>Why:</b> I wanted to learn how a control loop is built in digital hardware, and how to test one properly.</p>
-        <p class="used">Verilog · Vivado · Icarus · Python</p>
-        <p class="more"><a class="textlink" href="projects/verilog-pid.html">Full write-up<svg class="i i-r" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"></use></svg></a></p>
-      </div>
-    </div>
-    <dl class="story">
-      <div><dt>The problem I ran into</dt><dd>It passed all 6,980 test vectors, but in a closed-loop simulation the output never settled. It kept swinging between about 82% and 105% of the target.</dd></div>
-      <div><dt>How I fixed it</dt><dd>The deadband logic was zeroing the output and wiping the integrator whenever the error got small, which kicked the system back out. I changed it to hold the output and freeze the integrator.</dd></div>
-      <div><dt>What it improved</dt><dd>The loop now settles to within ±0.4% of the target.</dd></div>
-    </dl>
-  </article>
-
-</section>
-
-<section class="exp" id="experience" aria-labelledby="exp-h">
-  <div class="sec-head">
-    <h2 id="exp-h">Where I’ve worked</h2>
-  </div>
-  <div class="roles">
-    <div class="role">
-      <p class="when">Jan – Aug 2027</p>
-      <div>
-        <h3>Optical Performance Lab Verification and Testing Co-op</h3>
-        <p class="org">Ciena · Ottawa, ON · Incoming</p>
-      </div>
-    </div>
-    <div class="role">
-      <p class="when">Jul 2026 – Present</p>
-      <div>
-        <h3>Electrical Team Member</h3>
-        <p class="org">Autonomous Robotic Vehicle Project (ARVP) · Underwater Acoustic Modem · Edmonton, AB</p>
-        <ul>
-          <li>Fitted a two-branch Butterworth–Van Dyke model to underwater impedance sweeps of both transducers, cutting RMS error from about 17% to 2–3% versus the closed-form formulas, and used it as the load in LTspice simulations of the Tx driver.</li>
-          <li>Ran a scripted 300-step gated-pulse sweep (30–80 kHz) with two USB oscilloscopes to pick the carrier frequency and bandwidth.</li>
-          <li>Root-caused a ~149 kHz resonance versus the 65 kHz spec to the transducer’s axial mode using MATLAB FFT sweeps and hand calculations.</li>
-          <li>Sized a 1.2&nbsp;mH series matching inductor for the Tx driver in LTspice, raising power into the transducer at 55&nbsp;kHz from about 9.5&nbsp;mW to about 198&nbsp;mW (~20×) and keeping the peak inside the 45–65&nbsp;kHz band across the part’s ±20% tolerance.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="role">
-      <p class="when">Apr – Dec 2025</p>
-      <div>
-        <h3>Engineering Intern</h3>
-        <p class="org">North American Construction Group · Fort McMurray, AB</p>
-        <ul>
-          <li>Integrated live GPS and fuel data through a REST API into an Excel fueling schedule, cutting fueling wait times by about 73%.</li>
-          <li>Automated import, cleaning and validation of 10,000+ rows of sensor data with Excel VBA, saving about 6–7 hours a week.</li>
-          <li>Debugged mismatches between equipment telemetry and field records, tracing them to ArcGIS geofence and capture settings.</li>
-          <li>Presented the field-data automation to the operations team and the company president.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="role">
-      <p class="when">Expected Apr 2029</p>
-      <div>
-        <h3>B.Sc. Electrical Engineering, Co-op</h3>
-        <p class="org">University of Alberta · GPA <span class="num">3.4 / 4.0</span></p>
-        <ul><li>Coursework: Control Systems, Embedded Systems, Power Engineering, Electronic Devices, Signals &amp; Systems, Digital Logic, Circuits I &amp; II.</li></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="contact" id="contact" aria-labelledby="contact-h">
-  <div class="inner">
-    <div class="lede">
-      <h2 id="contact-h">Thanks for stopping&nbsp;by.</h2>
-      <p>I appreciate you taking the time to read through this. If you’re working on something similar, have a question about one of these projects, or have a co-op opening, I’d be glad to hear from you.</p>
-    </div>
-    <div class="reach">
-      <div class="mailrow">
-      <a class="mail" href="mailto:dhruvil2@ualberta.ca">dhruvil2@ualberta.ca</a>
-      <button class="btn small copy" type="button" data-copy="dhruvil2@ualberta.ca"><span class="idle"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copy"></use></svg>Copy email</span><span class="ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg>Copied</span><span class="sr" aria-live="polite"></span></button>
-    </div>
-    <p class="links"><a href="https://www.linkedin.com/in/dhruvil-patel-305774300/">LinkedIn<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"></use></svg></a><a href="https://github.com/dhruvil2-stack">GitHub<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"></use></svg></a></p>
-    <p class="avail">Based in Edmonton. Starting an 8-month co-op at Ciena in Ottawa in January 2027. Outside of school I’m usually snowboarding, climbing or road cycling.</p>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer class="foot">
-  <span>© 2026 Dhruvil Patel</span>
-  <a href="#top">Back to top<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"></use></svg></a>
-</footer>
-</body>
-</html>
+<section id="experience"><h2>Experience</h2>
+<div class="line"><strong>Ciena<small>Incoming · Jan – Aug 2027</small></strong><p>Optical Performance Lab Verification and Testing Co-op in Ottawa.</p></div>
+<div class="line"><strong>ARVP · University of Alberta<small>Jul 2026 – Present</small></strong><p>Electrical team member working on acoustic testing, transducer modelling and the modem’s transmit circuit.</p></div>
+<div class="line"><strong>North American Construction Group<small>Apr – Dec 2025</small></strong><p>Project Coordinator Student at Suncor Base Mine. I maintained project records, tracked equipment activity and prepared daily reports for the site team.</p></div>
+</section></main>
+<footer id="contact"><a href="mailto:dhruvil2@ualberta.ca">dhruvil2@ualberta.ca</a><nav><a href="https://github.com/dhruvil2-stack">GitHub</a><a href="https://www.linkedin.com/in/dhruvil-patel-305774300/">LinkedIn</a></nav></footer>
+</body></html>

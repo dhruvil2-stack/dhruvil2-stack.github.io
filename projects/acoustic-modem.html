@@ -39,7 +39,7 @@
   <p class="dek">The Autonomous Robotic Vehicle Project is building an FSK acoustic modem from piezoelectric transducers so its submarines can communicate underwater. I’ve helped with transducer testing and modelling, and I’m now working on the transmit (Tx) chain.</p>
 </div>
 <article class="art">
-<dl class="specs"><div><dt>Link range</dt><dd>~15 m</dd></div><div><dt>Resonance</dt><dd>~149 kHz, axial mode</dd></div><div><dt>Carrier</dt><dd>Near 55 kHz</dd></div><div><dt>Usable band</dt><dd>~45–60 kHz</dd></div><div><dt>Model fit</dt><dd>3% RMS, peeled; 1.7% refined</dd></div><div><dt>Modulation</dt><dd>Frequency-hopped FSK</dd></div><div><dt>Drive matching</dt><dd>Series 1.2 mH, ~20× power</dd></div></dl>
+<dl class="specs"><div><dt>Range target</dt><dd>0.5–60 m</dd></div><div><dt>Resonance</dt><dd>~149 kHz, axial mode</dd></div><div><dt>Carrier</dt><dd>Near 55 kHz</dd></div><div><dt>Usable band</dt><dd>~45–60 kHz</dd></div><div><dt>Model fit</dt><dd>3% RMS, peeled; 1.7% refined</dd></div><div><dt>Modulation</dt><dd>Frequency-hopped FSK</dd></div><div><dt>Simulated matching</dt><dd>Series 1.2 mH, ~20× power</dd></div></dl>
 <h2 id="axial">Ringing at 149 kHz</h2>
 <p>Ran a 20–200 kHz sweep at 9 separations and processed it with MATLAB FFT peak-finding. The strongest response was near 149 kHz, not the 65 kHz radial mode on the spec sheet, and a hand calculation matched it to the transducers’ length (axial) mode.</p>
 <h2 id="second">A second resonance near 55 kHz</h2>
