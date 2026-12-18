@@ -53,8 +53,12 @@ dt{font-weight:bold}dd{margin:0 0 12px}pre{background:#181b1e;color:#f0ece4;font
 dialog{width:min(96vw,1450px);padding:12px;background:#202327;color:#f0ece4;border:0}
 dialog::backdrop{background:#101214ed}dialog .tools{justify-content:center;gap:12px}
 dialog .tools button{width:auto;padding:0 8px;font-size:16px}
-.zoom{overflow:auto;max-height:74vh}.zoom img{width:100%;max-height:73vh;object-fit:contain}
-.zoom.large img{width:auto;max-width:none;max-height:none;min-width:100%}
+html:has(dialog[open]){overflow:hidden}
+.zoom{overflow:hidden;height:min(72dvh,calc(100dvh - 132px));touch-action:none;user-select:none;-webkit-user-select:none;position:relative}
+.zoom img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.zoom.large{cursor:grab}.zoom.large.moving{cursor:grabbing}
+#caption{font-size:14px;text-align:center;padding-top:8px;color:#c9cbcd}
+@media(max-width:480px){dialog .tools{gap:3px}dialog .tools button{font-size:14px;padding:0 6px}}
 @media(max-width:720px){figure{width:100%;margin:18px 0 0}.work{display:flex;flex-direction:column-reverse;align-items:stretch}.visual{margin:0}article{padding:26px 0}details{margin-top:8px}h3{font-size:31px}}
 [hidden]{display:none!important}</style></head>
 <body>
@@ -239,11 +243,72 @@ end</code></pre>
 <div class="line"><strong>North American Construction Group<small>Apr – Dec 2025</small></strong><p>Project Coordinator Student at Suncor Base Mine. I maintained project records, tracked equipment activity and prepared daily reports for the site team.</p></div>
 </section></main>
 <footer id="contact"><a href="mailto:dhruvil2@ualberta.ca">dhruvil2@ualberta.ca</a><nav><a href="https://github.com/dhruvil2-stack">GitHub</a><a href="https://www.linkedin.com/in/dhruvil-patel-305774300/">LinkedIn</a></nav></footer>
-<dialog aria-label="Enlarged project figure"><div class="tools"><button id="prev">← Prev</button><button id="size">Zoom in</button><button id="next">Next →</button><button id="close">Close</button></div><div class="zoom"><img alt=""></div><div id="caption" aria-live="polite"></div></dialog>
+<dialog aria-label="Enlarged project figure"><div class="tools"><button id="prev">← Prev</button><button id="size">Zoom in</button><button id="next">Next →</button><button id="close">Close</button></div><div class="zoom"><img draggable="false" alt=""></div><div id="caption" aria-live="polite"></div></dialog>
 <script>
 const $=s=>document.querySelector(s), dlg=$('dialog'),zoom=$('.zoom');
 let active;
-function resetZoom(){zoom.classList.remove('large');$('#size').textContent='Zoom in';zoom.scrollTo(0,0)}
+const photo=zoom.querySelector('img'), points=new Map();
+let scale=1, x=0, y=0;
+function render(){
+ const w=zoom.clientWidth, h=zoom.clientHeight;
+ if(!photo.naturalWidth || !w || !h)return;
+ const fit=Math.min(w/photo.naturalWidth,h/photo.naturalHeight);
+ const limitX=Math.max(0,(photo.naturalWidth*fit*scale-w)/2);
+ const limitY=Math.max(0,(photo.naturalHeight*fit*scale-h)/2);
+ x=Math.min(limitX,Math.max(-limitX,x));
+ y=Math.min(limitY,Math.max(-limitY,y));
+ photo.style.transform='translate('+x+'px,'+y+'px) scale('+scale+')';
+ zoom.classList.toggle('large',scale>1);
+ $('#size').textContent=scale>1?'Fit':'Zoom in';
+}
+function resetZoom(){
+ points.clear();scale=1;x=y=0;
+ photo.style.transform='none';
+ zoom.classList.remove('large','moving');
+ $('#size').textContent='Zoom in';
+}
+function localPoint(e){
+ const rect=zoom.getBoundingClientRect();
+ return {x:e.clientX-rect.left-rect.width/2,y:e.clientY-rect.top-rect.height/2};
+}
+// Keep the same point of the figure under the cursor or pinch midpoint.
+function changeView(factor,from,to=from){
+ const next=Math.max(1,Math.min(8,scale*factor));
+ x=to.x+(x-from.x)*next/scale;
+ y=to.y+(y-from.y)*next/scale;
+ scale=next;
+ render();
+}
+zoom.addEventListener('wheel',e=>{
+ e.preventDefault();
+ const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?zoom.clientHeight:1);
+ changeView(Math.exp(-delta*(e.ctrlKey?0.01:0.002)),localPoint(e));
+},{passive:false});
+function gesture(){
+ const [a,b]=points.values();
+ if(!b)return {...a,d:1};
+ return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))};
+}
+zoom.onpointerdown=e=>{
+ if(e.button!==0 || points.size>=2)return;
+ zoom.setPointerCapture(e.pointerId);
+ points.set(e.pointerId,localPoint(e));
+ zoom.classList.add('moving');
+};
+zoom.onpointermove=e=>{
+ if(!points.has(e.pointerId))return;
+ const before=gesture();
+ points.set(e.pointerId,localPoint(e));
+ const after=gesture();
+ changeView(after.d/before.d,before,after);
+};
+zoom.onpointerup=zoom.onpointercancel=zoom.onlostpointercapture=e=>{
+ points.delete(e.pointerId);
+ if(!points.size)zoom.classList.remove('moving');
+};
+photo.onload=render;
+new ResizeObserver(render).observe(zoom);
+dlg.onclose=resetZoom;
 for(const fig of document.querySelectorAll('figure')){
  const pics=[...fig.querySelectorAll('img')], trigger=fig.querySelector('.visual'), controls=fig.querySelectorAll('.tools button');
  let i=0;
@@ -265,7 +330,18 @@ for(const fig of document.querySelectorAll('figure')){
 }
 $('#close').onclick=()=>dlg.close();
 $('#prev').onclick=()=>active(-1);$('#next').onclick=()=>active(1);
-$('#size').onclick=()=>{if(zoom.classList.contains('large')) resetZoom();else{zoom.classList.add('large');$('#size').textContent='Fit'}};
-dlg.onkeydown=e=>{if(!zoom.classList.contains('large')&&['ArrowLeft','ArrowRight'].includes(e.key))active(e.key==='ArrowLeft'?-1:1)};
+$('#size').onclick=()=>scale>1?resetZoom():changeView(2,{x:0,y:0});
+dlg.onkeydown=e=>{
+ if(['+','=','-','0'].includes(e.key)&&!e.ctrlKey&&!e.metaKey){
+  e.preventDefault();
+  if(e.key==='0')resetZoom();else changeView(e.key==='-'?0.8:1.25,{x:0,y:0});
+ }
+ if(!e.key.startsWith('Arrow'))return;
+ e.preventDefault();
+ if(scale===1){if(e.key==='ArrowLeft'||e.key==='ArrowRight')active(e.key==='ArrowLeft'?-1:1);return}
+ x+=e.key==='ArrowLeft'?60:e.key==='ArrowRight'?-60:0;
+ y+=e.key==='ArrowUp'?60:e.key==='ArrowDown'?-60:0;
+ render();
+};
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 </script></body></html>
