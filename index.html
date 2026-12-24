@@ -60,6 +60,7 @@ html:has(dialog[open]){overflow:hidden}
 #caption{font-size:14px;text-align:center;padding-top:8px;color:#c9cbcd}
 @media(max-width:480px){dialog .tools{gap:3px}dialog .tools button{font-size:14px;padding:0 6px}}
 @media(max-width:720px){figure{width:100%;margin:18px 0 0}.work{display:flex;flex-direction:column-reverse;align-items:stretch}.visual{margin:0}article{padding:26px 0}details{margin-top:8px}h3{font-size:31px}}
+.visual:has(img[src*="nucleo"]:not([hidden])){background:#2a2e33}
 [hidden]{display:none!important}</style></head>
 <body>
 <header><strong>Electrical Engineering</strong><nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></header>
@@ -67,10 +68,10 @@ html:has(dialog[open]){overflow:hidden}
 <div class="intro"><h1>Dhruvil Patel</h1><p>I study electrical engineering at the University of Alberta. I build audio hardware and use lab measurements to understand how my designs perform.</p></div>
 <section id="projects"><h2>Selected projects</h2>
 <article id="mp3"><div class="work">
-<figure aria-label="Portable MP3 player"><button type="button" class="visual board" aria-label="Enlarge Portable MP3 player figure"><img src="img/mp3-pcb-top.png" data-title="Rev 1 · PCB layout" alt="Top side of the MP3 player PCB, rendered from the Gerber files" ><img src="img/mp3-schematic.jpg" data-title="Rev 1 · Full schematic" alt="Full Altium schematic: digital half with USB-C, charger, ESP32 and I/O expander; analog half with VS1053 decoder, filters, LDOs and audio jack." hidden loading="lazy"></button>
-<figcaption><span aria-live="polite">Rev 1 · PCB layout</span><span class="tools"><button type="button" aria-label="Previous figure">←</button><span>1 / 2</span><button type="button" aria-label="Next figure">→</button></span></figcaption></figure>
+<figure aria-label="Portable MP3 player"><button type="button" class="visual board" aria-label="Enlarge Portable MP3 player figure"><img src="img/mp3-pcb-top.png" data-title="Rev 1 · PCB layout" alt="Top side of the MP3 player PCB, rendered from the Gerber files" ><img src="img/mp3-schematic.jpg" data-title="Rev 1 · Full schematic" alt="Full Altium schematic: digital half with USB-C, charger, ESP32 and I/O expander; analog half with VS1053 decoder, filters, LDOs and audio jack." hidden loading="lazy"><img src="img/mp3-rev2-nucleo.jpg" data-title="Rev 2 · Decoding test" alt="STM32U3 Nucleo board wired to a purple PCM5102A DAC board, with a multimeter reading 1.81 mA for the STM32 while it decodes and plays an MP3." hidden loading="lazy"></button>
+<figcaption><span aria-live="polite">Rev 1 · PCB layout</span><span class="tools"><button type="button" aria-label="Previous figure">←</button><span>1 / 3</span><button type="button" aria-label="Next figure">→</button></span></figcaption></figure>
 <div><div class="small">Personal project · Altium / C++</div><h3>Portable MP3 player</h3><p>I wanted an offline player I could carry every day. I designed and assembled the four-layer board, wrote the playback firmware and printed the case. The first version plays music from an SD card and charges over USB-C.</p><div class="links"><a href="https://drive.google.com/file/d/1-BPB9EZshVwInmu3_R_qBqkqG8TPMAxt/view?usp=sharing">Watch it play</a><a href="https://github.com/dhruvil2-stack/MP3-Player">GitHub</a></div></div></div>
-<details><summary>Board design and Rev 2 plans</summary><div class="notes">
+<details><summary>Board design and Rev 2 testing</summary><div class="notes">
 
 <h4>Board, firmware and power</h4>
 <ul>
@@ -83,8 +84,20 @@ html:has(dialog[open]){overflow:hidden}
 
 
 <h4>What I’m changing in Rev 2</h4>
-<p>In the first player, the VS1053B decodes the music. For the next version I’m moving decoding to an STM32U3 so I can write my own equalizer and volume control. A separate DAC and headphone amplifier will handle the analog output.</p>
-<p>My next test is to measure how much current each stage draws with the screen off. I’ll use those measurements to decide how small the battery can be.</p>
+<p>In the first player, the VS1053B decodes the music. For the next version I’m moving decoding to an STM32U3 so I can write my own equalizer and volume control. An audio codec with a built-in headphone amplifier will handle the analog output.</p>
+
+<h4>Testing the STM32 decoder</h4>
+<p>I tested this on a NUCLEO-U3C5ZI-Q board, using the minimp3 library to decode and a PCM5102A board to play the sound. A multimeter in series with the STM32’s supply gave me its average current in each mode.</p>
+<table>
+<tr><th>STM32U3 at 96 MHz, 3.3 V</th><th>Current</th></tr>
+<tr><td>Idle</td><td>1.12&nbsp;mA</td></tr>
+<tr><td>Decoding in real time</td><td>1.35&nbsp;mA</td></tr>
+<tr><td>Decoding and playing, 192 kbps</td><td>1.75&nbsp;mA</td></tr>
+<tr><td>Decoding and playing, about 254 kbps</td><td>1.81&nbsp;mA</td></tr>
+<tr><td>Decoding non-stop</td><td>2.34&nbsp;mA</td></tr>
+</table>
+<p>Decoding adds about 0.23 mA over idle. These numbers are for the STM32 only and don’t include the DAC, SD card or screen.</p>
+<p>At first there was no sound. The DAC board had no power, and after fixing that it was still silent. Reading the chip’s registers and pin states over the debugger showed the bit clock running but the left/right clock stuck high, because the audio block meant to generate it never started. The left/right clock now comes from a hardware timer that runs off the same oscillator, and the board plays in stereo.</p>
 </div></details></article>
 <article id="modem"><div class="work">
 <figure aria-label="Underwater acoustic modem"><button type="button" class="visual" aria-label="Enlarge Underwater acoustic modem figure"><img src="img/matlab-bvd-fit.png" data-title="Impedance fit" alt="MATLAB figure with three plots from 20 to 200 kHz: impedance magnitude, impedance phase and model error. The two-branch model follows the measured curve closely, while the one-branch model is up to about 29 percent off below 60 kHz." ><img src="img/matlab-snr-distance.png" data-title="SNR vs. distance" alt="MATLAB plot of SNR of the 65 kHz tone against distance from 0 to 16 tiles at 5 V drive. The 10-second average falls from about 41 dB at 0 tiles to about 15 to 17 dB at 16 tiles. The worst readings drop below the 10 dB line from 12 tiles onward." hidden loading="lazy"><img src="img/matlab-snr-time.png" data-title="SNR over time" alt="MATLAB plot of SNR over 10 seconds in 100 ms windows at 0, 8, 14 and 16 tiles. The 0 and 8 tile recordings stay steady near 41 and 28 dB. The 14 and 16 tile recordings sit around 15 to 20 dB and dip sharply at times, especially after 8 seconds." hidden loading="lazy"><img src="img/pool-burst-scatter.png" data-title="Pool sweep · preliminary" alt="Scatter of detected spectral peak frequency against FFT peak magnitude for bursts at 20, 40 and 46 inches; most detections fall between 40 and 70 kHz." hidden loading="lazy"><img src="img/ltspice-unmatched.png" data-title="Unmatched · simulation" alt="LTspice plot of power into the transducer with no matching inductor, from 20 to 200 kHz. It reads about 9.5 mW at 55 kHz, stays around 10 mW across 45 to 65 kHz and peaks at about 147 mW near 152 kHz." hidden loading="lazy"><img src="img/ltspice-matched.png" data-title="Matched · simulation" alt="LTspice plot of power into the transducer with the series matching inductor at 0.96, 1.2 and 1.44 mH. Each curve peaks at about 198 mW, near 62, 54 and 48 kHz." hidden loading="lazy"><img src="img/t1-bvd-fit.png" data-title="Two resonances" alt="Three stacked plots from 20 to 200 kHz for Transducer 1: impedance magnitude, phase and model error. Measured is a solid line, the one-branch model blue dots, the two-branch model red dots. The one-branch error is 25 to 29 percent below 45 kHz; the two-branch error stays within a few percent." hidden loading="lazy"><img src="img/t1-peel-residual.png" data-title="Residual conductance" alt="Leftover conductance after subtracting C0 and branch 1, 20 to 130 kHz. Both passes show a broad hump peaking near 64.7 kHz. Above 100 kHz the first pass rises steeply while the second pass stays lower." hidden loading="lazy"></button>
