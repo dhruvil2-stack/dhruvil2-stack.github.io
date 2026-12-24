@@ -69,31 +69,22 @@ figure{width:100%;margin:0}.visual,#projects article:not(#pid) .visual:not(.boar
 #projects article{padding:44px 0}summary{font-size:17px;padding:6px 0}
 .visual:has(img[src*="mp3-rev2"]:not([hidden])){background:#2a2e33}
 @media(max-width:720px){body{width:100%;font-size:17px}.small{font-size:14px}#projects article{padding:32px 0}}
+h2{font-size:clamp(27px,3.2vw,34px);line-height:1.2}h3{font-size:clamp(23px,2.5vw,27px)}
+#experience h2{padding-bottom:14px}
+.group{border-bottom:2px solid #e9b393;padding-bottom:14px;scroll-margin-top:16px}.group h2{border:0;padding:0}
+#completed{margin-top:72px}.group+article{padding-top:32px!important}article:has(+.group){border-bottom:0}
 [hidden]{display:none!important}</style></head>
 <body>
 <header><strong>Electrical Engineering</strong><nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></header>
 <main id="main">
 <div class="intro"><h1>Dhruvil Patel</h1><p>I study electrical engineering at the University of Alberta. I build audio hardware and use lab measurements to understand how my designs perform.</p></div>
-<section id="projects"><h2>Selected projects</h2>
-<article id="mp3"><div class="work">
-<div class="title"><div class="small">Personal project · Altium / C++</div><h3>MP3 player, Rev 1</h3></div>
-<figure aria-label="Portable MP3 player"><button type="button" class="visual board" aria-label="Enlarge Portable MP3 player figure"><img src="img/mp3-pcb-top.png" data-title="Rev 1 · PCB layout" alt="Top side of the MP3 player PCB, rendered from the Gerber files" ><img src="img/mp3-schematic.jpg" data-title="Rev 1 · Full schematic" alt="Full Altium schematic: digital half with USB-C, charger, ESP32 and I/O expander; analog half with VS1053 decoder, filters, LDOs and audio jack." hidden loading="lazy"></button>
-<figcaption><span aria-live="polite">Rev 1 · PCB layout</span><span class="tools"><button type="button" aria-label="Previous figure">←</button><span>1 / 2</span><button type="button" aria-label="Next figure">→</button></span></figcaption></figure>
-<div><p>I wanted an offline player I could carry every day. I designed and assembled the four-layer board, wrote the playback firmware and printed the case. The first version plays music from an SD card and charges over USB-C.</p><div class="links"><a href="https://drive.google.com/file/d/1-BPB9EZshVwInmu3_R_qBqkqG8TPMAxt/view?usp=sharing">Watch it play</a><a href="https://github.com/dhruvil2-stack/MP3-Player">GitHub</a></div></div></div>
-<details><summary>Board, firmware and power</summary><div class="notes">
-<ul>
-  <li>Wrote ESP32 firmware in C++ that streams audio from the SD card over SPI to the decoder and reads the buttons over I²C on an interrupt line.</li>
-  <li>Designed the power domains, with a firmware-gated P-MOSFET switch that powers down the analog rails in sleep.</li>
-  <li>Split the supply into separate analog and digital LDOs to keep noise out of the audio path.</li>
-  <li>Ran the ESP32 on a single core to stretch battery life.</li>
-  <li>Hand-assembled the board with a soldering iron and hot-air station.</li>
-</ul>
-</div></details></article>
+<section id="projects">
+<div class="group" id="in-progress"><h2>In progress</h2></div>
 <article id="mp3-rev2"><div class="work">
 <div class="title"><div class="small">Personal project · STM32</div><h3>MP3 player, Rev 2</h3></div>
 <figure aria-label="MP3 player, Rev 2"><button type="button" class="visual" aria-label="Enlarge MP3 player Rev 2 figure"><img src="img/mp3-rev2-board.jpg" data-title="STM32U3 decoding an MP3" alt="STM32U3 Nucleo board with jumper wires to a purple PCM5102A DAC board, playing an MP3."><img src="img/mp3-rev2-nucleo.jpg" data-title="Current while playing · 1.81 mA" alt="STM32U3 Nucleo board wired to a purple PCM5102A DAC board, with a multimeter reading 1.81 mA for the STM32 while it decodes and plays an MP3." hidden loading="lazy"></button>
 <figcaption><span aria-live="polite">STM32U3 decoding an MP3</span><span class="tools"><button type="button" aria-label="Previous figure">←</button><span>1 / 2</span><button type="button" aria-label="Next figure">→</button></span></figcaption></figure>
-<div><p>In Rev 1 a separate chip, the VS1053B, decodes the music. For Rev 2 I’m moving that to an STM32U3 so I can write my own equalizer and volume control. In my first test it played MP3s in stereo on about 1.8 mA.</p></div></div>
+<div><p>My first player used a separate chip, the VS1053B, to decode the music. In Rev 2 an STM32U3 does that job, so I can write my own equalizer and volume control. In my first test it played MP3s in stereo on about 1.8 mA.</p></div></div>
 <details><summary>Current measurements and finding the missing clock</summary><div class="notes">
 <h4>Current measurements</h4>
 <p>I tested this on a NUCLEO-U3C5ZI-Q board, using the minimp3 library to decode and a PCM5102A board to play the sound. A multimeter in series with the STM32’s supply gave me its average current in each mode.</p>
@@ -224,6 +215,21 @@ figure{width:100%;margin:0}.visual,#projects article:not(#pid) .visual:not(.boar
 </ul>
 <p>With the original 1/201 divider, the signal only uses about 9% of the ADC’s range, because it was sized for the old drive stage, which put much higher voltages on the transducer. A smaller divider of about 1/40 would let a 55&nbsp;V peak signal use most of the range.</p>
 </div></details></div></details></article>
+<div class="group" id="completed"><h2>Completed</h2></div>
+<article id="mp3"><div class="work">
+<div class="title"><div class="small">Personal project · Altium / C++</div><h3>MP3 player, Rev 1</h3></div>
+<figure aria-label="Portable MP3 player"><button type="button" class="visual board" aria-label="Enlarge Portable MP3 player figure"><img src="img/mp3-pcb-top.png" data-title="Rev 1 · PCB layout" alt="Top side of the MP3 player PCB, rendered from the Gerber files" ><img src="img/mp3-schematic.jpg" data-title="Rev 1 · Full schematic" alt="Full Altium schematic: digital half with USB-C, charger, ESP32 and I/O expander; analog half with VS1053 decoder, filters, LDOs and audio jack." hidden loading="lazy"></button>
+<figcaption><span aria-live="polite">Rev 1 · PCB layout</span><span class="tools"><button type="button" aria-label="Previous figure">←</button><span>1 / 2</span><button type="button" aria-label="Next figure">→</button></span></figcaption></figure>
+<div><p>I wanted an offline player I could carry every day. I designed and assembled the four-layer board, wrote the playback firmware and printed the case. The first version plays music from an SD card and charges over USB-C.</p><div class="links"><a href="https://drive.google.com/file/d/1-BPB9EZshVwInmu3_R_qBqkqG8TPMAxt/view?usp=sharing">Watch it play</a><a href="https://github.com/dhruvil2-stack/MP3-Player">GitHub</a></div></div></div>
+<details><summary>Board, firmware and power</summary><div class="notes">
+<ul>
+  <li>Wrote ESP32 firmware in C++ that streams audio from the SD card over SPI to the decoder and reads the buttons over I²C on an interrupt line.</li>
+  <li>Designed the power domains, with a firmware-gated P-MOSFET switch that powers down the analog rails in sleep.</li>
+  <li>Split the supply into separate analog and digital LDOs to keep noise out of the audio path.</li>
+  <li>Ran the ESP32 on a single core to stretch battery life.</li>
+  <li>Hand-assembled the board with a soldering iron and hot-air station.</li>
+</ul>
+</div></details></article>
 <article id="beam"><div class="work">
 <div class="title"><div class="small">Course project · MATLAB / Simulink</div><h3>Ball and beam control</h3></div>
 <figure aria-label="Ball and beam control"><button type="button" class="visual" aria-label="Enlarge Ball and beam control figure"><img src="img/ball-beam-step.png" data-title="Motor position · hardware vs. simulation" alt="Motor position step response over 10 seconds; the hardware trace closely overlays the simulation." ></button>
