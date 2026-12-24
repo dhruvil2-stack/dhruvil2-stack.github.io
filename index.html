@@ -84,8 +84,8 @@ h2{font-size:clamp(27px,3.2vw,34px);line-height:1.2}h3{font-size:clamp(23px,2.5v
 <div class="title"><div class="small">Personal project · STM32</div><h3>MP3 player, Rev 2</h3></div>
 <figure aria-label="MP3 player, Rev 2"><button type="button" class="visual" aria-label="Enlarge MP3 player Rev 2 figure"><img src="img/mp3-rev2-board.jpg" data-title="STM32U3 decoding an MP3" alt="STM32U3 Nucleo board with jumper wires to a purple PCM5102A DAC board, playing an MP3."><img src="img/mp3-rev2-nucleo.jpg" data-title="Current while playing · 1.81 mA" alt="STM32U3 Nucleo board wired to a purple PCM5102A DAC board, with a multimeter reading 1.81 mA for the STM32 while it decodes and plays an MP3." hidden loading="lazy"></button>
 <figcaption><span aria-live="polite">STM32U3 decoding an MP3</span><span class="tools"><button type="button" aria-label="Previous figure">←</button><span>1 / 2</span><button type="button" aria-label="Next figure">→</button></span></figcaption></figure>
-<div><p>My first player used a separate chip, the VS1053B, to decode the music. In Rev 2 an STM32U3 does that job, so I can write my own equalizer and volume control. In my first test it played MP3s in stereo on about 1.8 mA.</p></div></div>
-<details><summary>Current measurements and finding the missing clock</summary><div class="notes">
+<div><p>My first player used a separate chip, the VS1053B, to decode the music. In Rev 2 an STM32U3 does that job, so I can write my own equalizer and volume control. It now plays songs from an SD card with the song name on a screen, and the STM32 draws about 2 mA while doing it.</p></div></div>
+<details><summary>Current measurements, the missing clock and the SD card</summary><div class="notes">
 <h4>Current measurements</h4>
 <p>I tested this on a NUCLEO-U3C5ZI-Q board, using the minimp3 library to decode and a PCM5102A board to play the sound. A multimeter in series with the STM32’s supply gave me its average current in each mode.</p>
 <table>
@@ -95,10 +95,13 @@ h2{font-size:clamp(27px,3.2vw,34px);line-height:1.2}h3{font-size:clamp(23px,2.5v
 <tr><td>Decoding and playing, 192 kbps</td><td>1.75&nbsp;mA</td></tr>
 <tr><td>Decoding and playing, about 254 kbps</td><td>1.81&nbsp;mA</td></tr>
 <tr><td>Decoding non-stop</td><td>2.34&nbsp;mA</td></tr>
+<tr><td>Full player (SD card and screen), 192 kbps</td><td>about 1.97&nbsp;mA</td></tr>
 </table>
-<p>Decoding adds about 0.23 mA over idle. These numbers are for the STM32 only and don’t include the DAC, SD card or screen.</p>
+<p>Decoding adds about 0.23 mA over idle. These numbers are for the STM32 only and don’t include the DAC, SD card or screen. With the full player running, the current moves around with the music, rising in loud parts like a chorus, and lower bitrates use less.</p>
 <h4>Finding the missing clock</h4>
 <p>At first there was no sound. The DAC board had no power, and after fixing that it was still silent. Reading the chip’s registers and pin states over the debugger showed the bit clock running but the left/right clock stuck high, because the audio block meant to generate it never started. The left/right clock now comes from a hardware timer that runs off the same oscillator, and the board plays in stereo.</p>
+<h4>Reading songs from the SD card</h4>
+<p>Next I wired up the SD card and screen from my first player. The card answered, but every block it sent was thrown out as bad data. The log showed the same wrong checksum every time, and a loose wire would have given a different one on each read, so the problem had to be in the setup and not the wiring. SD cards leave checksums off in SPI mode unless you ask for them, so the card was sending zeros. Turning checksums on at startup fixed it, and the player now reads full songs from the card, shows them on the screen and plays them through the DAC.</p>
 </div></details></article>
 <article id="modem"><div class="work">
 <div class="title"><div class="small">ARVP RoboSub · MATLAB / LTspice</div><h3>Underwater acoustic modem</h3></div>
