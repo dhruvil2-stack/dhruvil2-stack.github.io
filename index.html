@@ -60,7 +60,15 @@ html:has(dialog[open]){overflow:hidden}
 #caption{font-size:14px;text-align:center;padding-top:8px;color:#c9cbcd}
 @media(max-width:480px){dialog .tools{gap:3px}dialog .tools button{font-size:14px;padding:0 6px}}
 @media(max-width:720px){figure{width:100%;margin:18px 0 0}.work{display:flex;flex-direction:column-reverse;align-items:stretch}.visual{margin:0}article{padding:26px 0}details{margin-top:8px}h3{font-size:31px}}
-.visual:has(img[src*="nucleo"]:not([hidden])){background:#2a2e33}
+body{width:min(94%,1100px);font-size:18px}
+h1,h3,.notes h4{font-family:Arial,sans-serif;font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(36px,5vw,52px)}h3{font-size:clamp(26px,3vw,32px);margin:4px 0 0}.notes h4{font-size:20px}
+h2,.small{font-family:Arial,sans-serif;letter-spacing:0;text-transform:none}h2{font-size:22px;font-weight:700;color:#f0ece4}.small{font-size:15px}
+.work{flex-direction:column;align-items:stretch;gap:16px}.work>div{max-width:760px}
+figure{width:100%;margin:0}.visual,#projects article:not(#pid) .visual:not(.board):not(:hover):not(:focus-visible){filter:none}.visual{aspect-ratio:1.6}
+#projects article{padding:44px 0}summary{font-size:17px;padding:6px 0}
+.visual:has(img[src*="mp3-rev2"]:not([hidden])){background:#2a2e33}
+@media(max-width:720px){body{width:100%;font-size:17px}.small{font-size:14px}#projects article{padding:32px 0}}
 [hidden]{display:none!important}</style></head>
 <body>
 <header><strong>Electrical Engineering</strong><nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></header>
@@ -68,12 +76,11 @@ html:has(dialog[open]){overflow:hidden}
 <div class="intro"><h1>Dhruvil Patel</h1><p>I study electrical engineering at the University of Alberta. I build audio hardware and use lab measurements to understand how my designs perform.</p></div>
 <section id="projects"><h2>Selected projects</h2>
 <article id="mp3"><div class="work">
-<figure aria-label="Portable MP3 player"><button type="button" class="visual board" aria-label="Enlarge Portable MP3 player figure"><img src="img/mp3-pcb-top.png" data-title="Rev 1 · PCB layout" alt="Top side of the MP3 player PCB, rendered from the Gerber files" ><img src="img/mp3-schematic.jpg" data-title="Rev 1 · Full schematic" alt="Full Altium schematic: digital half with USB-C, charger, ESP32 and I/O expander; analog half with VS1053 decoder, filters, LDOs and audio jack." hidden loading="lazy"><img src="img/mp3-rev2-nucleo.jpg" data-title="Rev 2 · Decoding test" alt="STM32U3 Nucleo board wired to a purple PCM5102A DAC board, with a multimeter reading 1.81 mA for the STM32 while it decodes and plays an MP3." hidden loading="lazy"></button>
-<figcaption><span aria-live="polite">Rev 1 · PCB layout</span><span class="tools"><button type="button" aria-label="Previous figure">←</button><span>1 / 3</span><button type="button" aria-label="Next figure">→</button></span></figcaption></figure>
-<div><div class="small">Personal project · Altium / C++</div><h3>Portable MP3 player</h3><p>I wanted an offline player I could carry every day. I designed and assembled the four-layer board, wrote the playback firmware and printed the case. The first version plays music from an SD card and charges over USB-C.</p><div class="links"><a href="https://drive.google.com/file/d/1-BPB9EZshVwInmu3_R_qBqkqG8TPMAxt/view?usp=sharing">Watch it play</a><a href="https://github.com/dhruvil2-stack/MP3-Player">GitHub</a></div></div></div>
-<details><summary>Board design and Rev 2 testing</summary><div class="notes">
-
-<h4>Board, firmware and power</h4>
+<div class="title"><div class="small">Personal project · Altium / C++</div><h3>MP3 player, Rev 1</h3></div>
+<figure aria-label="Portable MP3 player"><button type="button" class="visual board" aria-label="Enlarge Portable MP3 player figure"><img src="img/mp3-pcb-top.png" data-title="Rev 1 · PCB layout" alt="Top side of the MP3 player PCB, rendered from the Gerber files" ><img src="img/mp3-schematic.jpg" data-title="Rev 1 · Full schematic" alt="Full Altium schematic: digital half with USB-C, charger, ESP32 and I/O expander; analog half with VS1053 decoder, filters, LDOs and audio jack." hidden loading="lazy"></button>
+<figcaption><span aria-live="polite">Rev 1 · PCB layout</span><span class="tools"><button type="button" aria-label="Previous figure">←</button><span>1 / 2</span><button type="button" aria-label="Next figure">→</button></span></figcaption></figure>
+<div><p>I wanted an offline player I could carry every day. I designed and assembled the four-layer board, wrote the playback firmware and printed the case. The first version plays music from an SD card and charges over USB-C.</p><div class="links"><a href="https://drive.google.com/file/d/1-BPB9EZshVwInmu3_R_qBqkqG8TPMAxt/view?usp=sharing">Watch it play</a><a href="https://github.com/dhruvil2-stack/MP3-Player">GitHub</a></div></div></div>
+<details><summary>Board, firmware and power</summary><div class="notes">
 <ul>
   <li>Wrote ESP32 firmware in C++ that streams audio from the SD card over SPI to the decoder and reads the buttons over I²C on an interrupt line.</li>
   <li>Designed the power domains, with a firmware-gated P-MOSFET switch that powers down the analog rails in sleep.</li>
@@ -81,12 +88,14 @@ html:has(dialog[open]){overflow:hidden}
   <li>Ran the ESP32 on a single core to stretch battery life.</li>
   <li>Hand-assembled the board with a soldering iron and hot-air station.</li>
 </ul>
-
-
-<h4>What I’m changing in Rev 2</h4>
-<p>In the first player, the VS1053B decodes the music. For the next version I’m moving decoding to an STM32U3 so I can write my own equalizer and volume control. An audio codec with a built-in headphone amplifier will handle the analog output.</p>
-
-<h4>Testing the STM32 decoder</h4>
+</div></details></article>
+<article id="mp3-rev2"><div class="work">
+<div class="title"><div class="small">Personal project · STM32</div><h3>MP3 player, Rev 2</h3></div>
+<figure aria-label="MP3 player, Rev 2"><button type="button" class="visual" aria-label="Enlarge MP3 player Rev 2 figure"><img src="img/mp3-rev2-board.jpg" data-title="STM32U3 decoding an MP3" alt="STM32U3 Nucleo board with jumper wires to a purple PCM5102A DAC board, playing an MP3."><img src="img/mp3-rev2-nucleo.jpg" data-title="Current while playing · 1.81 mA" alt="STM32U3 Nucleo board wired to a purple PCM5102A DAC board, with a multimeter reading 1.81 mA for the STM32 while it decodes and plays an MP3." hidden loading="lazy"></button>
+<figcaption><span aria-live="polite">STM32U3 decoding an MP3</span><span class="tools"><button type="button" aria-label="Previous figure">←</button><span>1 / 2</span><button type="button" aria-label="Next figure">→</button></span></figcaption></figure>
+<div><p>In Rev 1 a separate chip, the VS1053B, decodes the music. For Rev 2 I’m moving that to an STM32U3 so I can write my own equalizer and volume control. In my first test it played MP3s in stereo on about 1.8 mA.</p></div></div>
+<details><summary>Current measurements and finding the missing clock</summary><div class="notes">
+<h4>Current measurements</h4>
 <p>I tested this on a NUCLEO-U3C5ZI-Q board, using the minimp3 library to decode and a PCM5102A board to play the sound. A multimeter in series with the STM32’s supply gave me its average current in each mode.</p>
 <table>
 <tr><th>STM32U3 at 96 MHz, 3.3 V</th><th>Current</th></tr>
@@ -97,12 +106,14 @@ html:has(dialog[open]){overflow:hidden}
 <tr><td>Decoding non-stop</td><td>2.34&nbsp;mA</td></tr>
 </table>
 <p>Decoding adds about 0.23 mA over idle. These numbers are for the STM32 only and don’t include the DAC, SD card or screen.</p>
+<h4>Finding the missing clock</h4>
 <p>At first there was no sound. The DAC board had no power, and after fixing that it was still silent. Reading the chip’s registers and pin states over the debugger showed the bit clock running but the left/right clock stuck high, because the audio block meant to generate it never started. The left/right clock now comes from a hardware timer that runs off the same oscillator, and the board plays in stereo.</p>
 </div></details></article>
 <article id="modem"><div class="work">
+<div class="title"><div class="small">ARVP RoboSub · MATLAB / LTspice</div><h3>Underwater acoustic modem</h3></div>
 <figure aria-label="Underwater acoustic modem"><button type="button" class="visual" aria-label="Enlarge Underwater acoustic modem figure"><img src="img/matlab-bvd-fit.png" data-title="Impedance fit" alt="MATLAB figure with three plots from 20 to 200 kHz: impedance magnitude, impedance phase and model error. The two-branch model follows the measured curve closely, while the one-branch model is up to about 29 percent off below 60 kHz." ><img src="img/matlab-snr-distance.png" data-title="SNR vs. distance" alt="MATLAB plot of SNR of the 65 kHz tone against distance from 0 to 16 tiles at 5 V drive. The 10-second average falls from about 41 dB at 0 tiles to about 15 to 17 dB at 16 tiles. The worst readings drop below the 10 dB line from 12 tiles onward." hidden loading="lazy"><img src="img/matlab-snr-time.png" data-title="SNR over time" alt="MATLAB plot of SNR over 10 seconds in 100 ms windows at 0, 8, 14 and 16 tiles. The 0 and 8 tile recordings stay steady near 41 and 28 dB. The 14 and 16 tile recordings sit around 15 to 20 dB and dip sharply at times, especially after 8 seconds." hidden loading="lazy"><img src="img/pool-burst-scatter.png" data-title="Pool sweep · preliminary" alt="Scatter of detected spectral peak frequency against FFT peak magnitude for bursts at 20, 40 and 46 inches; most detections fall between 40 and 70 kHz." hidden loading="lazy"><img src="img/ltspice-unmatched.png" data-title="Unmatched · simulation" alt="LTspice plot of power into the transducer with no matching inductor, from 20 to 200 kHz. It reads about 9.5 mW at 55 kHz, stays around 10 mW across 45 to 65 kHz and peaks at about 147 mW near 152 kHz." hidden loading="lazy"><img src="img/ltspice-matched.png" data-title="Matched · simulation" alt="LTspice plot of power into the transducer with the series matching inductor at 0.96, 1.2 and 1.44 mH. Each curve peaks at about 198 mW, near 62, 54 and 48 kHz." hidden loading="lazy"><img src="img/t1-bvd-fit.png" data-title="Two resonances" alt="Three stacked plots from 20 to 200 kHz for Transducer 1: impedance magnitude, phase and model error. Measured is a solid line, the one-branch model blue dots, the two-branch model red dots. The one-branch error is 25 to 29 percent below 45 kHz; the two-branch error stays within a few percent." hidden loading="lazy"><img src="img/t1-peel-residual.png" data-title="Residual conductance" alt="Leftover conductance after subtracting C0 and branch 1, 20 to 130 kHz. Both passes show a broad hump peaking near 64.7 kHz. Above 100 kHz the first pass rises steeply while the second pass stays lower." hidden loading="lazy"></button>
 <figcaption><span aria-live="polite">Impedance fit</span><span class="tools"><button type="button" aria-label="Previous figure">←</button><span>1 / 8</span><button type="button" aria-label="Next figure">→</button></span></figcaption></figure>
-<div><div class="small">ARVP RoboSub · MATLAB / LTspice</div><h3>Underwater acoustic modem</h3><p>Our submarines communicate using sound. I measured the piezo transducers and added a second resonance to my circuit model. That cut the RMS fit error from 18% to 3% on one transducer.</p></div></div>
+<div><p>Our submarines communicate using sound. I measured the piezo transducers and added a second resonance to my circuit model. That cut the RMS fit error from 18% to 3% on one transducer.</p></div></div>
 <details><summary>Pool tests, modelling and circuit design</summary><div class="notes"><details><summary>Carrier selection and pool measurements</summary><div class="notes"><h4 id="axial">Ringing at 149 kHz</h4>
 <p>Ran a 20–200 kHz sweep at 9 separations and processed it with MATLAB FFT peak-finding. The strongest response was near 149 kHz, not the 65 kHz radial mode on the spec sheet, and a hand calculation matched it to the transducers’ length (axial) mode.</p>
 <h4 id="second">A second resonance near 55 kHz</h4>
@@ -214,9 +225,10 @@ html:has(dialog[open]){overflow:hidden}
 <p>With the original 1/201 divider, the signal only uses about 9% of the ADC’s range, because it was sized for the old drive stage, which put much higher voltages on the transducer. A smaller divider of about 1/40 would let a 55&nbsp;V peak signal use most of the range.</p>
 </div></details></div></details></article>
 <article id="beam"><div class="work">
+<div class="title"><div class="small">Course project · MATLAB / Simulink</div><h3>Ball and beam control</h3></div>
 <figure aria-label="Ball and beam control"><button type="button" class="visual" aria-label="Enlarge Ball and beam control figure"><img src="img/ball-beam-step.png" data-title="Motor position · hardware vs. simulation" alt="Motor position step response over 10 seconds; the hardware trace closely overlays the simulation." ></button>
 <figcaption><span aria-live="polite">Motor position · hardware vs. simulation</span></figcaption></figure>
-<div><div class="small">Course project · MATLAB / Simulink</div><h3>Ball and beam control</h3><p>I measured a DC motor and used the results to design a controller that balances a ball on a moving beam. On hardware, the ball settled in under two seconds with less than 10% overshoot.</p><div class="links"><a href="https://github.com/dhruvil2-stack/Ball-and-Beam-Balancer">GitHub</a></div></div></div>
+<div><p>I measured a DC motor and used the results to design a controller that balances a ball on a moving beam. On hardware, the ball settled in under two seconds with less than 10% overshoot.</p><div class="links"><a href="https://github.com/dhruvil2-stack/Ball-and-Beam-Balancer">GitHub</a></div></div></div>
 <details><summary>Motor tests and controller design</summary><div class="notes">
 <h4>From motor model to hardware</h4>
 <ul>
@@ -228,9 +240,10 @@ html:has(dialog[open]){overflow:hidden}
 
 </div></details></article>
 <article id="pid"><div class="work">
+<div class="title"><div class="small">Personal project · Verilog / Python</div><h3>Verilog PID controller</h3></div>
 <figure aria-label="Verilog PID controller"><button type="button" class="visual" aria-label="Enlarge Verilog PID controller figure"><img src="img/pid-step.png" data-title="Simulated response before and after the fix" alt="Closed-loop step response of the PID RTL: original design oscillates between about 823 and 1047, fixed design settles at 1000." ></button>
 <figcaption><span aria-live="polite">Simulated response before and after the fix</span></figcaption></figure>
-<div><div class="small">Personal project · Verilog / Python</div><h3>Verilog PID controller</h3><p>My controller passed 6,980 test vectors but oscillated in a closed-loop simulation. I changed how it handled small errors, and the simulated output settled within 0.4% of the target.</p></div></div>
+<div><p>My controller passed 6,980 test vectors but oscillated in a closed-loop simulation. I changed how it handled small errors, and the simulated output settled within 0.4% of the target.</p></div></div>
 <details><summary>Testbench and Verilog fix</summary><div class="notes">
 <h4>Testing it against 6,980 vectors</h4>
 <ul>
