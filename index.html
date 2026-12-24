@@ -98,6 +98,14 @@ h2{font-size:clamp(27px,3.2vw,34px);line-height:1.2}h3{font-size:clamp(23px,2.5v
 <tr><td>Full player (SD card and screen), 192 kbps</td><td>about 1.97&nbsp;mA</td></tr>
 </table>
 <p>Decoding adds about 0.23 mA over idle. These numbers are for the STM32 only and don’t include the DAC, SD card or screen. With the full player running, the current moves around with the music, rising in loud parts like a chorus, and lower bitrates use less.</p>
+<p>I then moved the meter to the 3.3&nbsp;V wire feeding the screen and SD card module (the one from my first player) while a song played.</p>
+<table>
+<tr><th>Screen and SD card module, 3.3 V</th><th>Current</th></tr>
+<tr><td>Backlight on</td><td>35–41&nbsp;mA</td></tr>
+<tr><td>Backlight off</td><td>3–15&nbsp;mA</td></tr>
+<tr><td>Backlight alone (difference)</td><td>about 32&nbsp;mA</td></tr>
+</table>
+<p>The reading jumps around because the SD card is read in bursts: about 3&nbsp;mA while it rests and up to 15&nbsp;mA while it reads. The backlight uses more than everything else combined, about 16 times what the STM32 draws.</p>
 <h4>Finding the missing clock</h4>
 <p>At first there was no sound. The DAC board had no power, and after fixing that it was still silent. Reading the chip’s registers and pin states over the debugger showed the bit clock running but the left/right clock stuck high, because the audio block meant to generate it never started. The left/right clock now comes from a hardware timer that runs off the same oscillator, and the board plays in stereo.</p>
 <h4>Reading songs from the SD card</h4>
