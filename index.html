@@ -43,7 +43,7 @@ button{background:none;color:#e9b393;border:0;cursor:pointer;font:inherit;paddin
 .tools{gap:3px;flex-shrink:0;font:13px Arial}.tools button{width:52px;height:52px;font-size:34px;line-height:1}
 button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #e9b393;outline-offset:2px}
 details{margin-top:10px;color:#c9cbcd}summary{cursor:pointer;font-size:15px;font-weight:500;color:#e9b393}
-summary{list-style:none;display:flex;align-items:center;gap:12px}summary::-webkit-details-marker{display:none}summary::before{content:"";flex:none;width:42px;height:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24' fill='none' stroke='%23e9b393' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M0 7h8M0 17h8M28 12h8M10.5 7h4M10.5 17h4M12.5 15v4'/%3E%3Cpath d='M8 1.5v21L28 12z' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .2s}details[open]>summary::before{transform:rotate(90deg)}summary{color:#dcd7ce;text-decoration:underline;text-decoration-color:#e9b393;text-decoration-thickness:2px;text-underline-offset:5px}summary:hover,.tools button:hover{color:#ffd7ba}
+summary{list-style:none;display:flex;align-items:center;gap:12px}summary::-webkit-details-marker{display:none}summary::before{content:"";flex:none;width:0;height:0;border-left:18px solid #e9b393;border-top:11px solid transparent;border-bottom:11px solid transparent;transition:transform .15s}details[open]>summary::before{transform:rotate(90deg)}summary{color:#dcd7ce;text-decoration:underline;text-decoration-color:#e9b393;text-decoration-thickness:2px;text-underline-offset:5px}summary:hover,.tools button:hover{color:#ffd7ba}
 .notes{max-width:730px;margin:16px auto 0}.notes h4{font:normal 25px Georgia;margin:24px 0 10px;color:#f0ece4}
 .notes p,.notes li{margin:10px 0}.notes ul,.notes ol{padding-left:22px}
 .notes details{padding:12px 0;border-top:1px solid #404347;margin:0}
@@ -73,6 +73,15 @@ h2{font-size:clamp(27px,3.2vw,34px);line-height:1.2}h3{font-size:clamp(23px,2.5v
 #experience h2{padding-bottom:14px}
 .group{border-bottom:2px solid #e9b393;padding-bottom:14px;scroll-margin-top:16px}.group h2{border:0;padding:0}
 #completed{margin-top:72px}.group+article{padding-top:32px!important}article:has(+.group){border-bottom:0}
+.tools{gap:10px;font-size:17px}.tools .prev,.tools .next{width:76px;height:56px;display:flex;align-items:center;justify-content:center;gap:12px;background:#2f343a;border:2px solid #e9b393;border-radius:8px;touch-action:manipulation}
+.tools .prev::before,.tools .next::after{content:"";width:0;height:0;border:15px solid transparent}
+.tools .prev::before{border-right:24px solid currentColor;border-left:0}.tools .next::after{border-left:24px solid currentColor;border-right:0}
+.tools .prev:hover,.tools .next:hover{background:#e9b393;color:#202327}.tools .prev:active,.tools .next:active{background:#ffd7ba;color:#202327}
+.tools>span{min-width:48px;text-align:center;color:#f0ece4}figcaption{padding-top:12px;font-size:16px}
+.visual:after{font:30px/42px Arial;width:44px;height:44px;right:10px;top:10px;border-radius:8px}
+dialog .tools{flex-wrap:wrap;margin-bottom:10px}dialog .tools button,dialog #prev,dialog #next{width:auto;min-height:56px;padding:0 20px;font-size:18px}dialog #size,dialog #close{border:1px solid #626567;border-radius:8px}
+.zoom{height:min(72dvh,calc(100dvh - 150px))}
+@media(max-width:480px){figcaption{flex-direction:column;gap:12px;text-align:center}figcaption .tools .prev,figcaption .tools .next{width:96px}.visual:after{font:24px/34px Arial;width:36px;height:36px;right:6px;top:6px}dialog .tools{gap:8px}dialog .tools button,dialog #prev,dialog #next{font-size:16px;padding:0 12px}dialog #prev,dialog #next{font-size:0;gap:0;padding:0 20px}}
 [hidden]{display:none!important}</style></head>
 <body>
 <header><strong>Electrical Engineering</strong><nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></header>
@@ -82,12 +91,12 @@ h2{font-size:clamp(27px,3.2vw,34px);line-height:1.2}h3{font-size:clamp(23px,2.5v
 <div class="group" id="in-progress"><h2>In progress</h2></div>
 <article id="mp3-rev2"><div class="work">
 <div class="title"><div class="small">Personal project · STM32</div><h3>MP3 player, Rev 2</h3></div>
-<figure aria-label="MP3 player, Rev 2"><button type="button" class="visual" aria-label="Enlarge MP3 player Rev 2 figure"><img src="img/mp3-rev2-board.jpg" data-title="STM32U3 decoding an MP3" alt="STM32U3 Nucleo board with jumper wires to a purple PCM5102A DAC board, playing an MP3."><img src="img/mp3-rev2-nucleo.jpg" data-title="Current while playing · 1.81 mA" alt="STM32U3 Nucleo board wired to a purple PCM5102A DAC board, with a multimeter reading 1.81 mA for the STM32 while it decodes and plays an MP3." hidden loading="lazy"></button>
-<figcaption><span aria-live="polite">STM32U3 decoding an MP3</span><span class="tools"><button type="button" aria-label="Previous figure">←</button><span>1 / 2</span><button type="button" aria-label="Next figure">→</button></span></figcaption></figure>
-<div><p>My first player used a separate chip, the VS1053B, to decode the music. In Rev 2 an STM32U3 does that job, so I can write my own equalizer and volume control. It now plays songs from an SD card with the song name on a screen, and the STM32 draws about 2 mA while doing it.</p></div></div>
-<details><summary>Current measurements, the missing clock and the SD card</summary><div class="notes">
+<figure aria-label="MP3 player, Rev 2"><button type="button" class="visual" aria-label="Enlarge MP3 player Rev 2 figure"><img src="img/mp3-rev2-board.jpg" data-title="STM32U3 decoding an MP3" alt="STM32U3 Nucleo board with jumper wires to a purple PCM5102A DAC board, playing an MP3."><img src="img/mp3-rev2-nucleo.jpg" data-title="Current while playing · 1.81 mA" alt="STM32U3 Nucleo board wired to a purple PCM5102A DAC board, with a multimeter reading 1.81 mA for the STM32 while it decodes and plays an MP3." hidden loading="lazy"><img src="img/eq-current.png" data-title="STM32 current · equalizer off and on" alt="Two graphs of STM32 current over time. With the equalizer off the chip is awake 5.7 milliseconds per block of audio and averages 2.10 milliamps. With it on, 8.5 milliseconds and 2.23 milliamps." hidden loading="lazy"></button>
+<figcaption><span aria-live="polite">STM32U3 decoding an MP3</span><span class="tools"><button type="button" aria-label="Previous figure" class="prev"></button><span>1 / 3</span><button type="button" aria-label="Next figure" class="next"></button></span></figcaption></figure>
+<div><p>My first player used a separate chip, the VS1053B, to decode the music. In Rev 2 an STM32U3 does that job, which let me write my own equalizer. It plays songs from an SD card, shows them on a screen, and a joystick controls the volume, skipping, pausing and the song list. The STM32 draws about 2&nbsp;mA while doing all of it.</p></div></div>
+<details><summary>Current measurements, the equalizer and debugging</summary><div class="notes">
 <h4>Current measurements</h4>
-<p>I tested this on a NUCLEO-U3C5ZI-Q board, using the minimp3 library to decode and a PCM5102A board to play the sound. A multimeter in series with the STM32’s supply gave me its average current in each mode.</p>
+<p>I tested this on a NUCLEO-U3C5ZI-Q board, using the minimp3 library to decode and a PCM5102A board to play the sound. A multimeter in series with the STM32’s supply gave me its average current in each mode. The last two rows come from a resistor and a scope, described below.</p>
 <table>
 <tr><th>STM32U3 at 96 MHz, 3.3 V</th><th>Current</th></tr>
 <tr><td>Idle</td><td>1.12&nbsp;mA</td></tr>
@@ -96,8 +105,10 @@ h2{font-size:clamp(27px,3.2vw,34px);line-height:1.2}h3{font-size:clamp(23px,2.5v
 <tr><td>Decoding and playing, about 254 kbps</td><td>1.81&nbsp;mA</td></tr>
 <tr><td>Decoding non-stop</td><td>2.34&nbsp;mA</td></tr>
 <tr><td>Full player (SD card and screen), 192 kbps</td><td>about 1.97&nbsp;mA</td></tr>
+<tr><td>Full player with joystick, equalizer off, 128 kbps</td><td>2.10&nbsp;mA</td></tr>
+<tr><td>Full player with joystick, equalizer on, 128 kbps</td><td>2.23&nbsp;mA</td></tr>
 </table>
-<p>Decoding adds about 0.23 mA over idle. These numbers are for the STM32 only and don’t include the DAC, SD card or screen. With the full player running, the current moves around with the music, rising in loud parts like a chorus, and lower bitrates use less.</p>
+<p>Decoding adds about 0.23 mA over idle. These numbers are for the STM32 only and don’t include the DAC, SD card or screen. Lower bitrates use less. With the full player the reading also jumps to about 3&nbsp;mA, and a scope showed those jumps are the SD card being read and the screen updating.</p>
 <p>I then moved the meter to the 3.3&nbsp;V wire feeding the screen and SD card module (the one from my first player) while a song played.</p>
 <table>
 <tr><th>Screen and SD card module, 3.3 V</th><th>Current</th></tr>
@@ -105,16 +116,26 @@ h2{font-size:clamp(27px,3.2vw,34px);line-height:1.2}h3{font-size:clamp(23px,2.5v
 <tr><td>Backlight off</td><td>3–15&nbsp;mA</td></tr>
 <tr><td>Backlight alone (difference)</td><td>about 32&nbsp;mA</td></tr>
 </table>
-<p>The reading jumps around because the SD card is read in bursts: about 3&nbsp;mA while it rests and up to 15&nbsp;mA while it reads. The backlight uses more than everything else combined, about 16 times what the STM32 draws.</p>
+<p>The reading jumps around because the SD card is read in bursts: about 3&nbsp;mA while it rests and up to 15&nbsp;mA while it reads. The backlight uses more than everything else combined, about 15 times what the STM32 draws.</p>
 <h4>Finding the missing clock</h4>
 <p>At first there was no sound. The DAC board had no power, and after fixing that it was still silent. Reading the chip’s registers and pin states over the debugger showed the bit clock running but the left/right clock stuck high, because the audio block meant to generate it never started. The left/right clock now comes from a hardware timer that runs off the same oscillator, and the board plays in stereo.</p>
 <h4>Reading songs from the SD card</h4>
 <p>Next I wired up the SD card and screen from my first player. The card answered, but every block it sent was thrown out as bad data. The log showed the same wrong checksum every time, and a loose wire would have given a different one on each read, so the problem had to be in the setup and not the wiring. SD cards leave checksums off in SPI mode unless you ask for them, so the card was sending zeros. Turning checksums on at startup fixed it, and the player now reads full songs from the card, shows them on the screen and plays them through the DAC.</p>
+<h4>Writing the equalizer</h4>
+<p>I worked out the filters in MATLAB first, then moved them to C on the STM32. There are three bands, bass at 100&nbsp;Hz, vocals at 1.7&nbsp;kHz and treble at 8&nbsp;kHz, and each one is a second-order (biquad) filter. The left and right channels each keep their own filter history, and the volume is cut before the filters by as much as the largest boost to keep loud songs from clipping.</p>
+<p>The chip’s own timer showed the equalizer using 12% of the CPU. From that I predicted the average would be 2.11&nbsp;mA with it off. To check, I put an 11&nbsp;Ω resistor in the STM32’s supply and recorded the voltage across it with an Analog Discovery 2.</p>
+<table>
+<tr><th>Per 24 ms block of audio</th><th>Equalizer off</th><th>Equalizer on</th></tr>
+<tr><td>Time awake</td><td>5.7&nbsp;ms</td><td>8.5&nbsp;ms</td></tr>
+<tr><td>Average current</td><td>2.10&nbsp;mA</td><td>2.23&nbsp;mA</td></tr>
+</table>
+<h4>A chip that never slept</h4>
+<p>One recording, taken on the song list with nothing playing, sat at 2.15&nbsp;mA when it should have dropped to the 1.79&nbsp;mA sleep level. The main loop only went to sleep when the audio buffer was full, and with no song playing it never filled. I added a check for that case, and in an emulator the time awake on that screen went from 100% to 0.1%.</p>
 </div></details></article>
 <article id="modem"><div class="work">
 <div class="title"><div class="small">ARVP RoboSub · MATLAB / LTspice</div><h3>Underwater acoustic modem</h3></div>
 <figure aria-label="Underwater acoustic modem"><button type="button" class="visual" aria-label="Enlarge Underwater acoustic modem figure"><img src="img/matlab-bvd-fit.png" data-title="Impedance fit" alt="MATLAB figure with three plots from 20 to 200 kHz: impedance magnitude, impedance phase and model error. The two-branch model follows the measured curve closely, while the one-branch model is up to about 29 percent off below 60 kHz." ><img src="img/matlab-snr-distance.png" data-title="SNR vs. distance" alt="MATLAB plot of SNR of the 65 kHz tone against distance from 0 to 16 tiles at 5 V drive. The 10-second average falls from about 41 dB at 0 tiles to about 15 to 17 dB at 16 tiles. The worst readings drop below the 10 dB line from 12 tiles onward." hidden loading="lazy"><img src="img/matlab-snr-time.png" data-title="SNR over time" alt="MATLAB plot of SNR over 10 seconds in 100 ms windows at 0, 8, 14 and 16 tiles. The 0 and 8 tile recordings stay steady near 41 and 28 dB. The 14 and 16 tile recordings sit around 15 to 20 dB and dip sharply at times, especially after 8 seconds." hidden loading="lazy"><img src="img/pool-burst-scatter.png" data-title="Pool sweep · preliminary" alt="Scatter of detected spectral peak frequency against FFT peak magnitude for bursts at 20, 40 and 46 inches; most detections fall between 40 and 70 kHz." hidden loading="lazy"><img src="img/ltspice-unmatched.png" data-title="Unmatched · simulation" alt="LTspice plot of power into the transducer with no matching inductor, from 20 to 200 kHz. It reads about 9.5 mW at 55 kHz, stays around 10 mW across 45 to 65 kHz and peaks at about 147 mW near 152 kHz." hidden loading="lazy"><img src="img/ltspice-matched.png" data-title="Matched · simulation" alt="LTspice plot of power into the transducer with the series matching inductor at 0.96, 1.2 and 1.44 mH. Each curve peaks at about 198 mW, near 62, 54 and 48 kHz." hidden loading="lazy"><img src="img/t1-bvd-fit.png" data-title="Two resonances" alt="Three stacked plots from 20 to 200 kHz for Transducer 1: impedance magnitude, phase and model error. Measured is a solid line, the one-branch model blue dots, the two-branch model red dots. The one-branch error is 25 to 29 percent below 45 kHz; the two-branch error stays within a few percent." hidden loading="lazy"><img src="img/t1-peel-residual.png" data-title="Residual conductance" alt="Leftover conductance after subtracting C0 and branch 1, 20 to 130 kHz. Both passes show a broad hump peaking near 64.7 kHz. Above 100 kHz the first pass rises steeply while the second pass stays lower." hidden loading="lazy"></button>
-<figcaption><span aria-live="polite">Impedance fit</span><span class="tools"><button type="button" aria-label="Previous figure">←</button><span>1 / 8</span><button type="button" aria-label="Next figure">→</button></span></figcaption></figure>
+<figcaption><span aria-live="polite">Impedance fit</span><span class="tools"><button type="button" aria-label="Previous figure" class="prev"></button><span>1 / 8</span><button type="button" aria-label="Next figure" class="next"></button></span></figcaption></figure>
 <div><p>Our submarines communicate using sound. I measured the piezo transducers and added a second resonance to my circuit model. That cut the RMS fit error from 18% to 3% on one transducer.</p></div></div>
 <details><summary>Pool tests, modelling and circuit design</summary><div class="notes"><details><summary>Carrier selection and pool measurements</summary><div class="notes"><h4 id="axial">Ringing at 149 kHz</h4>
 <p>Ran a 20–200 kHz sweep at 9 separations and processed it with MATLAB FFT peak-finding. The strongest response was near 149 kHz, not the 65 kHz radial mode on the spec sheet, and a hand calculation matched it to the transducers’ length (axial) mode.</p>
@@ -230,7 +251,7 @@ h2{font-size:clamp(27px,3.2vw,34px);line-height:1.2}h3{font-size:clamp(23px,2.5v
 <article id="mp3"><div class="work">
 <div class="title"><div class="small">Personal project · Altium / C++</div><h3>MP3 player, Rev 1</h3></div>
 <figure aria-label="Portable MP3 player"><button type="button" class="visual board" aria-label="Enlarge Portable MP3 player figure"><img src="img/mp3-pcb-top.png" data-title="Rev 1 · PCB layout" alt="Top side of the MP3 player PCB, rendered from the Gerber files" ><img src="img/mp3-schematic.jpg" data-title="Rev 1 · Full schematic" alt="Full Altium schematic: digital half with USB-C, charger, ESP32 and I/O expander; analog half with VS1053 decoder, filters, LDOs and audio jack." hidden loading="lazy"></button>
-<figcaption><span aria-live="polite">Rev 1 · PCB layout</span><span class="tools"><button type="button" aria-label="Previous figure">←</button><span>1 / 2</span><button type="button" aria-label="Next figure">→</button></span></figcaption></figure>
+<figcaption><span aria-live="polite">Rev 1 · PCB layout</span><span class="tools"><button type="button" aria-label="Previous figure" class="prev"></button><span>1 / 2</span><button type="button" aria-label="Next figure" class="next"></button></span></figcaption></figure>
 <div><p>I wanted an offline player I could carry every day. I designed and assembled the four-layer board, wrote the playback firmware and printed the case. The first version plays music from an SD card and charges over USB-C.</p><div class="links"><a href="https://drive.google.com/file/d/1-BPB9EZshVwInmu3_R_qBqkqG8TPMAxt/view?usp=sharing">Watch it play</a><a href="https://github.com/dhruvil2-stack/MP3-Player">GitHub</a></div></div></div>
 <details><summary>Board, firmware and power</summary><div class="notes">
 <ul>
@@ -286,7 +307,7 @@ end</code></pre>
 <div class="line"><strong>North American Construction Group<small>Apr – Dec 2025</small></strong><p>Project Coordinator Student at Suncor Base Mine. I maintained project records, tracked equipment activity and prepared daily reports for the site team.</p></div>
 </section></main>
 <footer id="contact"><a href="mailto:dhruvil2@ualberta.ca">dhruvil2@ualberta.ca</a><nav><a href="https://github.com/dhruvil2-stack">GitHub</a><a href="https://www.linkedin.com/in/dhruvil-patel-305774300/">LinkedIn</a></nav></footer>
-<dialog aria-label="Enlarged project figure"><div class="tools"><button id="prev">← Prev</button><button id="size">Zoom in</button><button id="next">Next →</button><button id="close">Close</button></div><div class="zoom"><img draggable="false" alt=""></div><div id="caption" aria-live="polite"></div></dialog>
+<dialog aria-label="Enlarged project figure"><div class="tools"><button id="prev" class="prev">Previous</button><button id="size">Zoom in</button><button id="next" class="next">Next</button><button id="close">Close</button></div><div class="zoom"><img draggable="false" alt=""></div><div id="caption" aria-live="polite"></div></dialog>
 <script>
 const $=s=>document.querySelector(s), dlg=$('dialog'),zoom=$('.zoom');
 let active;
